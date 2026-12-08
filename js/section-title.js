@@ -1,73 +1,97 @@
-let laBody = document.getElementById("laBody");
+  let laBody = document.getElementById("laBody");
 
-// Canvas: Intro
-const canvas = document.getElementById("canvasStart");
-const ctx = canvas.getContext("2d");
+  // Canvas: Intro
+  const canvas = document.getElementById("canvasStart");
+  const ctx = canvas.getContext("2d");
 
-const snowflakes = 300;
+  const mafuTitle = document.getElementById("mafuTitle");
 
-let running = true;
+  const snowflakes = 300;
+  const mafuyus = 12;
 
-// Setting the canvas size
-canvas.height = innerHeight;
-canvas.width = innerWidth;
+  let running = true;
 
-// Inspired by https://github.com/joaomartiniano/snowflakes-on-canvas
-// Almost like nested lists, but cleaner
-class Snowflake {
-  constructor(width, height, opacity, fadeSpeed) {
-    this.width = width;
-    this.height = height;
-    this.opacity = 0;
-    this.opacityFinal = opacity;
-    this.fadeSpeed = fadeSpeed; // Between 0 and 1
+  // Inspired by https://github.com/joaomartiniano/snowflakes-on-canvas
+  // Almost like nested lists, but cleaner
+  class Snowflake {
+    constructor(x, y, opacity, fadeSpeed) {
+      this.x = x;
+      this.y = y;
+      this.opacity = 0;
+      this.opacityFinal = opacity;
+      this.fadeSpeed = fadeSpeed; // Between 0 and 1
+    }
   }
-}
 
-// A list of snowflakes
-let randomWidths = [];
-for (let i=0; i<snowflakes; i++) {
-  let sf = new Snowflake(8 + (Math.random() * (canvas.width - 8)), Math.random() * canvas.height, Math.random(), 0.001);
-  randomWidths.push(sf);
-}
-
-function animateTitle() { 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = "black";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
+  // A list of snowflakes
+  let randomWidths = [];
   for (let i=0; i<snowflakes; i++) {
-    ctx.beginPath();
-    ctx.fillStyle = "rgba(255, 255, 255, " + randomWidths[i].opacity + ")";
-    ctx.arc(randomWidths[i].width, randomWidths[i].height, 10, 0, Math.PI * 2);
-    ctx.fill();
+    let sf = new Snowflake(8 + (Math.random() * (canvas.width - 8)), (Math.random() * canvas.height) + 8, Math.random() * 0.5, i * 0.00005 + 0.00005);
+    randomWidths.push(sf);
   }
-  
 
-  for (let i=0; i<snowflakes; i++) {
-    if (randomWidths[i].height >= canvas.height) {
-        randomWidths[i].height = Math.random() * canvas.height;
-        randomWidths[i].opacityFinal = Math.random() * 0.75;
-        randomWidths[i].opacity = 0;
+  // The Mafuyu
+  let mafuyu = new Snowflake(-(canvas.width * 3), (Math.random() * canvas.height) + 8, 1, 1);
+
+  function setCanvasSize() {
+    canvas.height = innerHeight;
+    canvas.width = innerWidth;
+    // Also need to update each of the snowflakes
+    for (let i=0; i<snowflakes; i++) {
+      randomWidths[i].x = 8 + (Math.random() * (canvas.width - 8));
+      randomWidths[i].y = (Math.random() * canvas.height) + 8;
+      randomWidths[i].opacity = 0; // Prevent extreme flashing when resizing the window by a lot
+    }
+  }
+  setCanvasSize();
+  addEventListener("resize", setCanvasSize);
+
+
+  function animateTitle() { 
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.drawImage(mafuTitle, mafuyu.x, mafuyu.y, (canvas.height - 128) * 1.3, canvas.height - 128);
+
+    for (let i=0; i<snowflakes; i++) {
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(255, 255, 255, " + randomWidths[i].opacity + ")";
+      ctx.arc(randomWidths[i].x, randomWidths[i].y, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+
+    // Updating positions
+    for (let i=0; i<snowflakes; i++) {
+      if (randomWidths[i].y >= canvas.height) {
+          if (i % 2 == 0) {
+            randomWidths[i].y = (Math.random() * (canvas.height / 25));
+          }
+          else {
+            randomWidths[i].y = (Math.random() * canvas.height) + 8;
+          }
+          randomWidths[i].opacityFinal = Math.random() * 0.5;
+          randomWidths[i].opacity = 0;
+      }
+      else {
+          randomWidths[i].y += Math.round(Math.random() * 2);
+          if(randomWidths[i].opacity <= randomWidths[i].opacityFinal) {
+            randomWidths[i].opacity += randomWidths[i].fadeSpeed;
+          }
+      }
+    }
+
+    if (mafuyu.x >= canvas.width) {
+      mafuyu.x = -(canvas.width * 1.5);
+      mafuyu.y = (Math.random() * canvas.height) + 8;
     }
     else {
-        randomWidths[i].height += Math.random() * 4;
-        if(randomWidths[i].opacity <= randomWidths[i].opacityFinal) {
-          randomWidths[i].opacity += randomWidths[i].fadeSpeed;
-        }
+      mafuyu.x += 1.25;
+    }
+    
+
+    if (running) {
+      requestAnimationFrame(animateTitle);
     }
   }
 
-  // reverse direction at the edges
-  // if (circleY + radius >= canvas.height || circleY - radius <= 0) {
-    
-  // }
-  animationLoop();
-}
-
-function animationLoop() {
-  requestAnimationFrame(animateTitle);
-}
-
-animationLoop();
+  animateTitle();
