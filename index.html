@@ -13,33 +13,35 @@
         <!-- <source src="/lab05/assets/mafusubway.mp4" type="video/mp4"> -->
         Your browser can't play this video D:
     </video>
-    <div class="content">
-        <div class="contentIn">
+
+    <!-- Title popup -->
+    <div class="hint" id="hint-start">
+        <h1 id="hint-start-title">mafuventures: origin</h1>
+        <p id="hint-start-desc">Play with sounds for optimal experience</p>
+        <button id="startBtn">Start</button>
+    </div>
+
+
+    <!-- Bottom bar menu (References and volume) -->
+    <div class="bottomBtn">
+        <div class="bottomBtnIn">
             <div class="contentSection">
             <button id="referencesBtn">References</button>
             </div>
         </div>
-        <div class="contentIn">
+        <div class="bottomBtnIn">
             <div class="contentSection" id="volumeSliderSection">
+                <div id="volumeSliderSectionIn">
                 Volume:
-                <input id="volSlider" type="range" min="0" max="100" value="100">  
+                <input id="volSlider" type="range" min="0" max="100" value="100">
+                </div>
             </div>
         </div>
-        <div class="contentIn">
-            <div class="contentSection">
-            <button id="setVolBtn">Set volume</button>
-            </div>
-        </div>
-        <div class="contentIn" id="hintBtnSection" hidden>
+        <div class="bottomBtnIn" id="hintBtnSection" hidden>
             <div class="contentSection">
             <button id="hintBtn">Hint 1</button>
             </div>
         </div>
-    </div>
-    <div id="hint">
-        <p
-        <p id="hintId">Play with sounds for optional experience</p>
-        <button id="startBtn">Start</button>
     </div>
     <!-- <audio id="bgAudio" loop>
         <source src="/lab05/assets/soundscape.mp3" type="audio/mpeg">
