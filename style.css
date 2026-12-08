@@ -6,6 +6,8 @@ body {
     font-family: 'DM Sans', sans-serif;
     font-size: 2vh;
     background-color: black;
+    margin: 0;
+    overflow: hidden;    /* I despise scrollbars */
 }
 
 video {
@@ -38,6 +40,7 @@ input {
 }
 
 #volumeSliderSectionIn {
+    font-size: 2vh;
     margin-top: 1.25vh;
 }
 
@@ -100,18 +103,18 @@ button:active {
 
 #hint-start-title {
     font-family: "Chewy", sans-serif;
-    font-size: 5vw;
+    font-size: 6vw;
     line-height: 2vh;
     margin-bottom: 2.5vh;
+    width: 40vw;
 }
 
 #hint-start-title2 {
     font-family: "DM Sans", sans-serif;
     font-size: 40%;
     margin-left: -1vw;
-    line-height: 2vh;
 }
 
 #hint-start-desc2 {
-    margin-top: 2vh;
+    margin-top: 6vh;
 }
