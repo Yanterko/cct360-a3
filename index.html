@@ -3,9 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>yea</title>
+    <title>mafuventures: origin</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="darkreader-lock">
 </head>
-<body>
-    
+<body id="laBody">
+    <video id="bgVideo" loop>
+        <!-- TODO: insert intro here -->
+        <!-- <source src="/lab05/assets/mafusubway.mp4" type="video/mp4"> -->
+        Your browser can't play this video D:
+    </video>
+    <div class="content">
+        <div class="contentIn">
+            <div class="contentSection">
+            <button id="referencesBtn">References</button>
+            </div>
+        </div>
+        <div class="contentIn">
+            <div class="contentSection" id="volumeSliderSection">
+                Volume:
+                <input id="volSlider" type="range" min="0" max="100" value="100">  
+            </div>
+        </div>
+        <div class="contentIn">
+            <div class="contentSection">
+            <button id="setVolBtn">Set volume</button>
+            </div>
+        </div>
+        <div class="contentIn" id="hintBtnSection" hidden>
+            <div class="contentSection">
+            <button id="hintBtn">Hint 1</button>
+            </div>
+        </div>
+    </div>
+    <div id="hint">
+        <p
+        <p id="hintId">Play with sounds for optional experience</p>
+        <button id="startBtn">Start</button>
+    </div>
+    <!-- <audio id="bgAudio" loop>
+        <source src="/lab05/assets/soundscape.mp3" type="audio/mpeg">
+        Your browser can't play this sound D:
+    </audio> -->
+    <!-- Keyboard sounds -->
+    <!-- <audio id="abgKeyboard1">
+        <source src="/lab05/assets/abgk0.ogg">
+        Your browser can't play this sound either!! What a sad life :((
+    </audio> -->
+    <script src="main.js"></script>
 </body>
 </html>

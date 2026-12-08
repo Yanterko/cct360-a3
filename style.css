@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 2vh;
+}
+
+video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+button {
+    width: 20vh;
+    height: 5vh;
+    background-color: #595959;
+    color: white;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 2vh;
+    font-weight: 900; 
+}
+
+input {
+    width: 12vh;
+    height: 1vh;
+}
+
+#volumeSliderSection {
+    width: 30vh;
+}
+
+button:hover {
+    background-color: #8888cc;
+}
+
+button:active {
+    background-color: #9999dd;
+}
+
+.content {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  color: #f1f1f1;
+  padding: 20px;
+}
+
+.contentIn {
+    display: flexbox;
+    float: left;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-left: 1vh;
+    outline: 2px 2px;
+}
+
+.contentSection {
+    display: flexbox;
+    float: left;
+    width: 20vh;
+    height: 5vh;
+    background-color: white;
+    color: black;
+    border: none;
+}
+
+#hint {
+    padding: 2vh;
+    position: absolute;
+    background-color: white;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    visibility: visible;
+}
+
+#hintId {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
