@@ -5,11 +5,12 @@
   const ctx = canvas.getContext("2d");
 
   const mafuTitle = document.getElementById("mafuTitle");
+  let startBtn = document.getElementById("startBtn");
 
   const snowflakes = 300;
   const mafuyus = 12;
 
-  let running = true;
+  let sTitleRunning = true;
 
   // Inspired by https://github.com/joaomartiniano/snowflakes-on-canvas
   // Almost like nested lists, but cleaner
@@ -80,8 +81,9 @@
       }
     }
 
+    // Move Mafuyu to the left side of the canvas once she's too far to the right
     if (mafuyu.x >= canvas.width) {
-      mafuyu.x = -(canvas.width / 1.5);
+      mafuyu.x = (canvas.width / canvas.height) * mafuyu.width;
       mafuyu.y = (Math.random() * canvas.height) + 8;
     }
     else {
@@ -89,9 +91,14 @@
     }
     
 
-    if (running) {
+    if (sTitleRunning) {
       requestAnimationFrame(animateTitle);
     }
   }
 
+  function startBtnPressed() {
+    sTitleRunning = false;
+  }
+
+  startBtn.addEventListener("click", startBtnPressed);
   animateTitle();
