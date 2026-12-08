@@ -81,7 +81,7 @@
     }
 
     if (mafuyu.x >= canvas.width) {
-      mafuyu.x = -(canvas.width * 1.5);
+      mafuyu.x = -(canvas.width / 1.5);
       mafuyu.y = (Math.random() * canvas.height) + 8;
     }
     else {

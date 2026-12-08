@@ -86,6 +86,7 @@ button:active {
     padding-right: 10vh;
     position: absolute;
     background-color: white;
+    color: white;
     align-items: center;
     justify-content: center;
     text-align: center;
@@ -99,6 +100,15 @@ button:active {
     align-items: center;
     justify-content: center;
     text-align: center;
+}
+
+#hint-start {
+    background-color: #00000000;
+    text-shadow: 0.2vw 0.2vw 1vw black, 0.2vw 0.2vw 1vw #8888cc, 0.2vw 0.2vw 1vw black, 0.2vw 0.2vw 1vw black;
+}
+
+#startBtn {
+    box-shadow: 0vw 0vw 0.5vw black, 0vw 0vw 0.5vw #8888cc;
 }
 
 #hint-start-title {
