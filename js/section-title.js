@@ -33,7 +33,7 @@
   }
 
   // The Mafuyu
-  let mafuyu = new Snowflake(-(canvas.width * 3), (Math.random() * canvas.height) + 8, 1, 1);
+  let mafuyu = new Snowflake(-(canvas.width * 2), (Math.random() * (canvas.height / 2.5)) + 8, 1, 1);
 
   function setCanvasSize() {
     canvas.height = innerHeight;
@@ -61,39 +61,51 @@
       ctx.fill();
     }
     
-
-    // Updating positions
-    for (let i=0; i<snowflakes; i++) {
-      if (!sTitleStartPressed) {
-        if (randomWidths[i].y >= canvas.height) {
-            if (i % 2 == 0) {
-              randomWidths[i].y = (Math.random() * (canvas.height / 25));
-            }
-            else {
-              randomWidths[i].y = (Math.random() * canvas.height) + 8;
-            }
-            randomWidths[i].opacityFinal = Math.random() * 0.5;
-            randomWidths[i].opacity = 0;
-        }
-        else {
-            randomWidths[i].y += Math.round(Math.random() * 2);
-            if(randomWidths[i].opacity <= randomWidths[i].opacityFinal) {
-              randomWidths[i].opacity += randomWidths[i].fadeSpeed;
-            }
-        }
-      }
-    }
-
-      // Move Mafuyu to the left side of the canvas once she's too far to the right
-      if (!sTitleStartPressed) {
-          if (mafuyu.x >= canvas.width) {
-            mafuyu.x = (canvas.width / canvas.height) * mafuyu.width;
-            mafuyu.y = (Math.random() * canvas.height) + 8;
+    if (!sTitleStartPressed) {
+      // Updating positions
+      for (let i=0; i<snowflakes; i++) {
+          if (randomWidths[i].y >= canvas.height) {
+              if (i % 2 == 0) {
+                randomWidths[i].y = (Math.random() * (canvas.height / 25));
+              }
+              else {
+                randomWidths[i].y = (Math.random() * canvas.height) + 8;
+              }
+              randomWidths[i].opacityFinal = Math.random() * 0.5;
+              randomWidths[i].opacity = 0;
           }
           else {
-            mafuyu.x += 1.25;
+              randomWidths[i].y += Math.round(Math.random() * 2);
+              if(randomWidths[i].opacity <= randomWidths[i].opacityFinal) {
+                randomWidths[i].opacity += randomWidths[i].fadeSpeed;
+              }
           }
       }
+
+      // Move Mafuyu to the left side of the canvas once she's too far to the right
+      if (mafuyu.x >= canvas.width - 128) {
+        mafuyu.x = -(canvas.width);
+        mafuyu.y = (Math.random() * (canvas.height / 2)) + 8;
+      }
+      else {
+        mafuyu.x += (canvas.width / canvas.height) / 1.04;
+      }
+    }
+    else {
+      for (let i=0; i<snowflakes; i++) {
+        randomWidths[i].opacityFinal = 0;
+        if (randomWidths[i].opacity != randomWidths[i].opacityFinal) {
+          randomWidths[i].opacity -= 0.0125;
+        }
+      }
+      if (mafuyu.x >= canvas.width) {
+        sTitleRunning = false;
+      }
+      else {
+        mafuyu.x += 28;
+      }
+      
+    }
 
     if (sTitleRunning) {
       requestAnimationFrame(animateTitle);
@@ -101,7 +113,9 @@
   }
 
   function startBtnPressed() {
-    sTitleStartPressed = false;
+    sTitleStartPressed = true;
+    mafuyu.x = -(canvas.width / 2.5);
+    mafuyu.y = (canvas.height / 12);
   }
 
   startBtn.addEventListener("click", startBtnPressed);
