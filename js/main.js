@@ -6,6 +6,7 @@ let titlePopup = document.getElementById("hint-start");
 let volText = document.getElementById("volumeSliderText");
 let volBtnPlus = document.getElementById("volumePlusBtn");
 let volBtnMinus = document.getElementById("volumeMinusBtn");
+let volBtnPrompt = document.getElementById("volumePromptBtn");
 
 // Add elements that should be adjusted by the setVol() function here.
 let volElements = [];
@@ -29,6 +30,34 @@ function setVol() {
         if (volText.textContent == "0%") {
             volText.textContent = "Muted";
         }
+}
+
+// Set volume with a user prompt
+function setVolPrompt() {
+    let volumeSet = false;
+    while (!volumeSet) {
+        let volPrompt = prompt("Enter a volume value from 0-100...");
+        if (volPrompt == null) {
+            volumeSet = true;
+            break;
+        }
+        let vol = parseInt(volPrompt);
+        if (isNaN(vol) || vol < 0 || vol > 100) {
+            alert("Couldn't set volume; make sure your input was a number between 0-100.");
+        }
+        else {
+            volumeSet = true;
+            for (let i=0; i<(volElements.length); i++) {
+                volElements[i].volume = vol/100;
+            }
+            volSlider.value = vol;
+            volText.textContent = volSlider.value + "%"; 
+            if (volText.textContent == "0%") {
+                volText.textContent = "Muted";
+            }
+        }
+    }
+    
 }
 
 // increment volume by 1 and update all volume elements accordingly
@@ -68,5 +97,4 @@ function showReferences() {
 startBtn.addEventListener("click", start);
 referencesBtn.addEventListener("click", showReferences);
 volSlider.addEventListener("change", setVol);
-volBtnPlus.addEventListener("click", setVolPlus);
-volBtnMinus.addEventListener("click", setVolMinus);
+volBtnPrompt.addEventListener("click", setVolPrompt);

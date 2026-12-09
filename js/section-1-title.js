@@ -68,7 +68,6 @@
     ctx.drawImage(mafuTitle, mafuyu.x, mafuyu.y, (canvas.height - 128) * 1.3, canvas.height - 128);
 
     // Draw snowflakes over Mafuyu
-    
     if (!sTitleStartPressed) {
       for (let i=0; i<snowflakes; i++) {
           ctx.beginPath();
@@ -131,6 +130,9 @@
 
     if (sTitleRunning) {
       requestAnimationFrame(animateTitle);
+    }
+    else {
+      canvas.hidden = true;
     }
   }
 
