@@ -11,6 +11,7 @@
 
   let sTitleRunning = true;
   let sTitleStartPressed = false;
+  let sTitleRemovingStars = false;
 
 
   let sTitleMafuyuSpeed = 7;
@@ -18,24 +19,25 @@
   // Inspired by https://github.com/joaomartiniano/snowflakes-on-canvas
   // Almost like nested lists, but cleaner
   class Snowflake {
-    constructor(x, y, opacity, fadeSpeed) {
+    constructor(x, y, opacity, fadeSpeed, radius) {
       this.x = x;
       this.y = y;
       this.opacity = 0;
       this.opacityFinal = opacity;
       this.fadeSpeed = fadeSpeed; // Between 0 and 1
+      this.radius = radius;
     }
   }
 
   // A list of snowflakes
   let randomWidths = [];
   for (let i=0; i<snowflakes; i++) {
-    let sf = new Snowflake(8 + (Math.random() * (canvas.width - 8)), (Math.random() * canvas.height) + 8, Math.random() * 0.5, i * 0.00005 + 0.00005);
+    let sf = new Snowflake(8 + (Math.random() * (canvas.width - 8)), (Math.random() * canvas.height) + 8, Math.random() * 0.5, i * 0.00005 + 0.00005, 10);
     randomWidths.push(sf);
   }
 
   // The Mafuyu
-  let mafuyu = new Snowflake(-(canvas.width * 2), (Math.random() * (canvas.height / 2.5)) + 8, 1, 1);
+  let mafuyu = new Snowflake(-(canvas.width * 2), (Math.random() * (canvas.height / 2.5)) + 8, 1, 1, 10);
 
   function setCanvasSize() {
     canvas.height = innerHeight;
@@ -54,16 +56,27 @@
   function animateTitle() { 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     
+    if (sTitleStartPressed) {
+      for (let i=0; i<snowflakes; i++) {
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(255, 221, 68, " + randomWidths[i].opacity + ")";
+          ctx.arc(randomWidths[i].x, randomWidths[i].y, randomWidths[i].radius, 0, Math.PI * 2);
+          ctx.fill();
+      }
+    }
+
     ctx.drawImage(mafuTitle, mafuyu.x, mafuyu.y, (canvas.height - 128) * 1.3, canvas.height - 128);
 
-    for (let i=0; i<snowflakes; i++) {
-      ctx.beginPath();
-      ctx.fillStyle = "rgba(255, 255, 255, " + randomWidths[i].opacity + ")";
-      ctx.arc(randomWidths[i].x, randomWidths[i].y, 10, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    // Draw snowflakes over Mafuyu
     
     if (!sTitleStartPressed) {
+      for (let i=0; i<snowflakes; i++) {
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(255, 255, 255, " + randomWidths[i].opacity + ")";
+          ctx.arc(randomWidths[i].x, randomWidths[i].y, 10, 0, Math.PI * 2);
+          ctx.fill();
+      }
+
       // Updating positions
       for (let i=0; i<snowflakes; i++) {
           if (randomWidths[i].y >= canvas.height) {
@@ -95,19 +108,25 @@
     }
     else {
       for (let i=0; i<snowflakes; i++) {
-        randomWidths[i].opacityFinal = 0;
-        if (randomWidths[i].opacity != randomWidths[i].opacityFinal) {
-          randomWidths[i].opacity -= 0.0125;
+        if (sTitleRemovingStars) {
+          randomWidths[i].opacity -= 0.025;
+        }
+        else {
+          randomWidths[i].opacity += 0.025;
         }
       }
       if (mafuyu.x >= canvas.width) {
-        sTitleRunning = false;
+        sTitleRemovingStars = true;
       }
       else {
         mafuyu.x += sTitleMafuyuSpeed;
         sTitleMafuyuSpeed *= 1.04;
+      } 
+
+      if (randomWidths[0].opacity == 0) {
+        sTitleRunning = false;
       }
-      
+       
     }
 
     if (sTitleRunning) {
@@ -119,6 +138,12 @@
     sTitleStartPressed = true;
     mafuyu.x = -(canvas.width / 2.5);
     mafuyu.y = (canvas.height / 12);
+    for (let i=0; i<snowflakes; i++) {
+      randomWidths[i].radius = Math.random() * 3;
+      randomWidths[i].x = Math.random() * canvas.width;
+      randomWidths[i].y = Math.random() * canvas.height;
+      randomWidths[i].opacityFinal = 1;
+    }
   }
 
   startBtn.addEventListener("click", startBtnPressed);
