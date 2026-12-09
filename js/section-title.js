@@ -11,6 +11,7 @@
   const mafuyus = 12;
 
   let sTitleRunning = true;
+  let sTitleStartPressed = false;
 
   // Inspired by https://github.com/joaomartiniano/snowflakes-on-canvas
   // Almost like nested lists, but cleaner
@@ -63,33 +64,36 @@
 
     // Updating positions
     for (let i=0; i<snowflakes; i++) {
-      if (randomWidths[i].y >= canvas.height) {
-          if (i % 2 == 0) {
-            randomWidths[i].y = (Math.random() * (canvas.height / 25));
-          }
-          else {
-            randomWidths[i].y = (Math.random() * canvas.height) + 8;
-          }
-          randomWidths[i].opacityFinal = Math.random() * 0.5;
-          randomWidths[i].opacity = 0;
-      }
-      else {
-          randomWidths[i].y += Math.round(Math.random() * 2);
-          if(randomWidths[i].opacity <= randomWidths[i].opacityFinal) {
-            randomWidths[i].opacity += randomWidths[i].fadeSpeed;
-          }
+      if (!sTitleStartPressed) {
+        if (randomWidths[i].y >= canvas.height) {
+            if (i % 2 == 0) {
+              randomWidths[i].y = (Math.random() * (canvas.height / 25));
+            }
+            else {
+              randomWidths[i].y = (Math.random() * canvas.height) + 8;
+            }
+            randomWidths[i].opacityFinal = Math.random() * 0.5;
+            randomWidths[i].opacity = 0;
+        }
+        else {
+            randomWidths[i].y += Math.round(Math.random() * 2);
+            if(randomWidths[i].opacity <= randomWidths[i].opacityFinal) {
+              randomWidths[i].opacity += randomWidths[i].fadeSpeed;
+            }
+        }
       }
     }
 
-    // Move Mafuyu to the left side of the canvas once she's too far to the right
-    if (mafuyu.x >= canvas.width) {
-      mafuyu.x = (canvas.width / canvas.height) * mafuyu.width;
-      mafuyu.y = (Math.random() * canvas.height) + 8;
-    }
-    else {
-      mafuyu.x += 1.25;
-    }
-    
+      // Move Mafuyu to the left side of the canvas once she's too far to the right
+      if (!sTitleStartPressed) {
+          if (mafuyu.x >= canvas.width) {
+            mafuyu.x = (canvas.width / canvas.height) * mafuyu.width;
+            mafuyu.y = (Math.random() * canvas.height) + 8;
+          }
+          else {
+            mafuyu.x += 1.25;
+          }
+      }
 
     if (sTitleRunning) {
       requestAnimationFrame(animateTitle);
@@ -97,7 +101,7 @@
   }
 
   function startBtnPressed() {
-    sTitleRunning = false;
+    sTitleStartPressed = false;
   }
 
   startBtn.addEventListener("click", startBtnPressed);

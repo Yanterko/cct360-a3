@@ -30,6 +30,11 @@ button {
     font-weight: 900; 
 }
 
+.volBtn {
+    width: 3vh;
+    height: 3vh;
+}
+
 input {
     width: 12vh;
     height: 1vh;
