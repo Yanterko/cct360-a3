@@ -31,7 +31,7 @@ button {
 }
 
 .volBtn {
-    width: 5vh;
+    width: 7vh;
     height: 3vh;
 }
 
@@ -41,7 +41,7 @@ input {
 }
 
 #volumeSliderSection {
-    width: 30vh;
+    width: 32vh;
 }
 
 #volumeSliderSectionIn {

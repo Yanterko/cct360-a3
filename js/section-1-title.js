@@ -14,7 +14,7 @@
   let sTitleRemovingStars = false;
 
 
-  let sTitleMafuyuSpeed = 7;
+  let sTitleMafuyuSpeed = 2;
 
   // Inspired by https://github.com/joaomartiniano/snowflakes-on-canvas
   // Almost like nested lists, but cleaner
@@ -26,6 +26,7 @@
       this.opacityFinal = opacity;
       this.fadeSpeed = fadeSpeed; // Between 0 and 1
       this.radius = radius;
+      this.finished = false;
     }
   }
 
@@ -65,7 +66,7 @@
       }
     }
 
-    ctx.drawImage(mafuTitle, mafuyu.x, mafuyu.y, (canvas.height - 128) * 1.3, canvas.height - 128);
+    ctx.drawImage(mafuTitle, mafuyu.x, mafuyu.y, (canvas.height - 160), canvas.height - 352);
 
     // Draw snowflakes over Mafuyu
     if (!sTitleStartPressed) {
@@ -109,30 +110,47 @@
       for (let i=0; i<snowflakes; i++) {
         if (sTitleRemovingStars) {
           randomWidths[i].opacity -= 0.025;
+          if (randomWidths[i].opacity <= 0) {
+            randomWidths[i].opacity = 0;
+            randomWidths[i].finished = true;
+          }
         }
         else {
           randomWidths[i].opacity += 0.025;
         }
       }
+
       if (mafuyu.x >= canvas.width) {
         sTitleRemovingStars = true;
       }
       else {
         mafuyu.x += sTitleMafuyuSpeed;
         sTitleMafuyuSpeed *= 1.04;
-      } 
-
-      if (randomWidths[0].opacity == 0) {
-        sTitleRunning = false;
       }
-       
-    }
+   }
+   if (allSnowflakesFinished(randomWidths)) {
+     sTitleRunning = false;
+   }
+}
 
+  /*
+   * Return true if all the snowflakes are finished, or false otherwise
+   */
+  function allSnowflakesFinished(snowflakeList) {
+    for (let i=0; i<snowflakeList.length; i++) {
+      if (!snowflakeList[i].finished) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function animateTitleLoop() {
     if (sTitleRunning) {
-      requestAnimationFrame(animateTitle);
+        requestAnimationFrame(animateTitle);
     }
     else {
-      canvas.hidden = true;
+        clearInterval(animateTitleInterval);
     }
   }
 
@@ -149,4 +167,4 @@
   }
 
   startBtn.addEventListener("click", startBtnPressed);
-  animateTitle();
+  let animateTitleInterval = setInterval(animateTitleLoop, 2);
