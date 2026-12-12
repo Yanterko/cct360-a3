@@ -6,6 +6,7 @@
   const sfxStar = document.getElementById("sectionStartSFXStar");
 
   const mafuTitle = document.getElementById("mafuTitle");
+  const mafuTitle2 = document.getElementById("mafuTitle2");
   let startBtn = document.getElementById("startBtn");
 
   const snowflakes = 300;
@@ -38,8 +39,9 @@
     randomWidths.push(sf);
   }
 
-  // The Mafuyu
+  // The Mafuyu(s)
   let mafuyu = new Snowflake(-(canvasStart.width * 2), (Math.random() * (canvasStart.height / 2.5)) + 8, 1, 1, 10);
+  let alimafuyu = new Snowflake(-(canvasStart.width * 7.5), (Math.random() * (canvasStart.height / 1.2)) + 8, 1, 1, 10);
 
   function setcanvasStartSize() {
     canvasStart.height = innerHeight;
@@ -67,7 +69,9 @@
       }
     }
 
+    // Drawing the Mafuyus
     ctxStart.drawImage(mafuTitle, mafuyu.x, mafuyu.y, (canvasStart.height - 160), canvasStart.height - 352);
+    ctxStart.drawImage(mafuTitle2, alimafuyu.x, alimafuyu.y, (canvasStart.height - 160), canvasStart.height - 352);
 
     // Draw snowflakes over Mafuyu
     if (!sTitleStartPressed) {
@@ -105,6 +109,15 @@
       }
       else {
         mafuyu.x += (canvasStart.width / canvasStart.height) / 1.04;
+      }
+
+      // Move the other Mafuyu to the left side of the canvas once she's too far to the right
+      if (alimafuyu.x >= canvasStart.width - 128) {
+        alimafuyu.x = -(canvasStart.width * 1.1);
+        alimafuyu.y = (Math.random() * (canvasStart.height / 4)) + 8;
+      }
+      else {
+        alimafuyu.x += (canvasStart.width / canvasStart.height) / 1.04;
       }
     }
     else {
