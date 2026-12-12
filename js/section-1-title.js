@@ -33,10 +33,10 @@
   }
 
   // A list of snowflakes
-  let randomWidths = [];
+  let snowflakeList = [];
   for (let i=0; i<snowflakes; i++) {
     let sf = new Snowflake(8 + (Math.random() * (canvasStart.width - 8)), (Math.random() * canvasStart.height) + 8, Math.random() * 0.5, i * 0.00005 + 0.00005, 10);
-    randomWidths.push(sf);
+    snowflakeList.push(sf);
   }
 
   // The Mafuyu(s)
@@ -48,9 +48,9 @@
     canvasStart.width = innerWidth;
     // Also need to update each of the snowflakes
     for (let i=0; i<snowflakes; i++) {
-      randomWidths[i].x = 8 + (Math.random() * (canvasStart.width - 8));
-      randomWidths[i].y = (Math.random() * canvasStart.height) + 8;
-      randomWidths[i].opacity = 0; // Prevent extreme flashing when resizing the window by a lot
+      snowflakeList[i].x = 8 + (Math.random() * (canvasStart.width - 8));
+      snowflakeList[i].y = (Math.random() * canvasStart.height) + 8;
+      snowflakeList[i].opacity = 0; // Prevent extreme flashing when resizing the window by a lot
     }
   }
   setcanvasStartSize();
@@ -63,8 +63,8 @@
     if (sTitleStartPressed) {
       for (let i=0; i<snowflakes; i++) {
           ctxStart.beginPath();
-          ctxStart.fillStyle = "rgba(255, 221, 68, " + randomWidths[i].opacity + ")";
-          ctxStart.arc(randomWidths[i].x, randomWidths[i].y, randomWidths[i].radius, 0, Math.PI * 2);
+          ctxStart.fillStyle = "rgba(255, 221, 68, " + snowflakeList[i].opacity + ")";
+          ctxStart.arc(snowflakeList[i].x, snowflakeList[i].y, snowflakeList[i].radius, 0, Math.PI * 2);
           ctxStart.fill();
       }
     }
@@ -77,27 +77,27 @@
     if (!sTitleStartPressed) {
       for (let i=0; i<snowflakes; i++) {
           ctxStart.beginPath();
-          ctxStart.fillStyle = "rgba(255, 255, 255, " + randomWidths[i].opacity + ")";
-          ctxStart.arc(randomWidths[i].x, randomWidths[i].y, 10, 0, Math.PI * 2);
+          ctxStart.fillStyle = "rgba(255, 255, 255, " + snowflakeList[i].opacity + ")";
+          ctxStart.arc(snowflakeList[i].x, snowflakeList[i].y, 10, 0, Math.PI * 2);
           ctxStart.fill();
       }
 
       // Updating positions
       for (let i=0; i<snowflakes; i++) {
-          if (randomWidths[i].y >= canvasStart.height) {
+          if (snowflakeList[i].y >= canvasStart.height) {
               if (i % 2 == 0) {
-                randomWidths[i].y = (Math.random() * (canvasStart.height / 25));
+                snowflakeList[i].y = (Math.random() * (canvasStart.height / 25));
               }
               else {
-                randomWidths[i].y = (Math.random() * canvasStart.height) + 8;
+                snowflakeList[i].y = (Math.random() * canvasStart.height) + 8;
               }
-              randomWidths[i].opacityFinal = Math.random() * 0.5;
-              randomWidths[i].opacity = 0;
+              snowflakeList[i].opacityFinal = Math.random() * 0.5;
+              snowflakeList[i].opacity = 0;
           }
           else {
-              randomWidths[i].y += Math.round(Math.random() * 2);
-              if(randomWidths[i].opacity <= randomWidths[i].opacityFinal) {
-                randomWidths[i].opacity += randomWidths[i].fadeSpeed;
+              snowflakeList[i].y += Math.round(Math.random() * 2);
+              if(snowflakeList[i].opacity <= snowflakeList[i].opacityFinal) {
+                snowflakeList[i].opacity += snowflakeList[i].fadeSpeed;
               }
           }
       }
@@ -123,14 +123,14 @@
     else {
       for (let i=0; i<snowflakes; i++) {
         if (sTitleRemovingStars) {
-          randomWidths[i].opacity -= 0.025;
-          if (randomWidths[i].opacity <= 0) {
-            randomWidths[i].opacity = 0;
-            randomWidths[i].finished = true;
+          snowflakeList[i].opacity -= 0.025;
+          if (snowflakeList[i].opacity <= 0) {
+            snowflakeList[i].opacity = 0;
+            snowflakeList[i].finished = true;
           }
         }
         else {
-          randomWidths[i].opacity += 0.025;
+          snowflakeList[i].opacity += 0.025;
         }
       }
 
@@ -142,7 +142,7 @@
         sTitleMafuyuSpeed *= 1.04;
       }
    }
-   if (allSnowflakesFinished(randomWidths)) {
+   if (allSnowflakesFinished(snowflakeList)) {
      sTitleRunning = false;
    }
 }
@@ -174,10 +174,10 @@
     mafuyu.y = (canvasStart.height / 12);
     alimafuyu.x = -(canvasStart.width / 2.5);
     for (let i=0; i<snowflakes; i++) {
-      randomWidths[i].radius = Math.random() * 3;
-      randomWidths[i].x = Math.random() * canvasStart.width;
-      randomWidths[i].y = Math.random() * canvasStart.height;
-      randomWidths[i].opacityFinal = 1;
+      snowflakeList[i].radius = Math.random() * 3;
+      snowflakeList[i].x = Math.random() * canvasStart.width;
+      snowflakeList[i].y = Math.random() * canvasStart.height;
+      snowflakeList[i].opacityFinal = 1;
     }
     sfxStar.play();
   }
