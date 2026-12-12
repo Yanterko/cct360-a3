@@ -3,6 +3,7 @@
   // Canvas: Intro
   const canvasStart = document.getElementById("canvasStart");
   const ctxStart = canvasStart.getContext("2d");
+  const sfxStar = document.getElementById("sectionStartSFXStar");
 
   const mafuTitle = document.getElementById("mafuTitle");
   let startBtn = document.getElementById("startBtn");
@@ -164,6 +165,7 @@
       randomWidths[i].y = Math.random() * canvasStart.height;
       randomWidths[i].opacityFinal = 1;
     }
+    sfxStar.play();
   }
 
   startBtn.addEventListener("click", startBtnPressed);

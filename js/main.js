@@ -9,7 +9,7 @@ let volBtnMinus = document.getElementById("volumeMinusBtn");
 let volBtnPrompt = document.getElementById("volumePromptBtn");
 
 // Add elements that should be adjusted by the setVol() function here.
-let volElements = [];
+let volElements = [document.getElementById("sectionStartSFXStar")];
 
 // I already defined this in section-title.js, but if it isn't, you should uncomment this
 // let startBtn = document.getElementById("startBtn");
