@@ -172,6 +172,7 @@
     sTitleStartPressed = true;
     mafuyu.x = -(canvasStart.width / 2.5);
     mafuyu.y = (canvasStart.height / 12);
+    alimafuyu.x = -(canvasStart.width / 2.5);
     for (let i=0; i<snowflakes; i++) {
       randomWidths[i].radius = Math.random() * 3;
       randomWidths[i].x = Math.random() * canvasStart.width;
