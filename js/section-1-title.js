@@ -1,6 +1,7 @@
   let laBody = document.getElementById("laBody");
 
   // Canvas: Intro
+  let sectionStart = document.getElementById("sectionStart");
   const canvasStart = document.getElementById("canvasStart");
   const ctxStart = canvasStart.getContext("2d");
   const sfxStar = document.getElementById("sectionStartSFXStar");
