@@ -44,20 +44,6 @@
   let mafuyu = new Snowflake(-(canvasStart.width * 2), (Math.random() * (canvasStart.height / 2.5)) + 8, 1, 1, 10);
   let alimafuyu = new Snowflake(-(canvasStart.width * 7.5), (Math.random() * (canvasStart.height / 1.2)) + 8, 1, 1, 10);
 
-  function setcanvasStartSize() {
-    canvasStart.height = innerHeight;
-    canvasStart.width = innerWidth;
-    // Also need to update each of the snowflakes
-    for (let i=0; i<snowflakes; i++) {
-      snowflakeList[i].x = 8 + (Math.random() * (canvasStart.width - 8));
-      snowflakeList[i].y = (Math.random() * canvasStart.height) + 8;
-      snowflakeList[i].opacity = 0; // Prevent extreme flashing when resizing the window by a lot
-    }
-  }
-  setcanvasStartSize();
-  addEventListener("resize", setcanvasStartSize);
-
-
   function animateTitle() { 
     ctxStart.clearRect(0, 0, canvasStart.width, canvasStart.height);
     

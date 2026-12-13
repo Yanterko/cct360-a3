@@ -11,7 +11,27 @@ let volBtnPrompt = document.getElementById("volumePromptBtn");
 // Add elements that should be adjusted by the setVol() function here.
 let volElements = [document.getElementById("sectionStartSFXStar")];
 
-// I already defined this in section-title.js, but if it isn't, you should uncomment this
+let everyCanvas = [canvasStart, canvasOrigins1];
+
+function setcanvasSize() {
+  for (let i=0; i<everyCanvas.length; i++) {
+    everyCanvas[i].width = innerWidth;
+    everyCanvas[i].height = innerHeight;
+  }
+
+  // Also need to update each of the snowflakes (canvasStart)
+  for (let i=0; i<snowflakes; i++) {
+    snowflakeList[i].x = 8 + (Math.random() * (canvasStart.width - 8));
+    snowflakeList[i].y = (Math.random() * canvasStart.height) + 8;
+    snowflakeList[i].opacity = 0; // Prevent extreme flashing when resizing the window by a lot
+  }
+}
+
+setcanvasSize();
+addEventListener("resize", setcanvasSize);
+
+
+// I already defined this in section-1-title.js, but if it isn't, you should uncomment this
 // let startBtn = document.getElementById("startBtn");
 let started = false;
 
