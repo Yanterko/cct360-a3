@@ -160,7 +160,7 @@ function originPackageShakeAction(event) {
             hintOriginPackage.hidden = true;
             sectionOrigins2.hidden = false;
             originVideo.play();
-            setTimeout(function() {hintOriginMafu.hidden = false;}, 6500);
+            setTimeout(function() {hintOriginMafu.hidden = false;}, 6750);
         }
     }
     

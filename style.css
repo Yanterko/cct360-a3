@@ -28,6 +28,9 @@ button {
     font-family: 'DM Sans', sans-serif;
     font-size: 2vh;
     font-weight: 900; 
+}
+
+.shadowed {
     box-shadow: 0vw 0vw 0.5vw black, 0vw 0vw 0.5vw #8888cc;
 }
 
@@ -142,7 +145,7 @@ button:active {
     font-family: "Chewy", sans-serif;
     font-size: 6vw;
     line-height: 2vh;
-    margin-bottom: 2.5vh;
+    margin-bottom: 2vh;
     padding-bottom: 5vh;
     width: 40vw;
 }
