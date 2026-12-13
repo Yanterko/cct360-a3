@@ -90,21 +90,21 @@
       }
 
       // Move Mafuyu to the left side of the canvas once she's too far to the right
-      if (mafuyu.x >= canvasStart.width - 128) {
+      if (mafuyu.x >= canvasStart.width) {
         mafuyu.x = -(canvasStart.width * 1.1);
         mafuyu.y = (Math.random() * (canvasStart.height / 2)) + 8;
       }
       else {
-        mafuyu.x += (canvasStart.width / canvasStart.height) / 1.04;
+        mafuyu.x += (canvasStart.width / canvasStart.height);
       }
 
       // Move the other Mafuyu to the left side of the canvas once she's too far to the right
-      if (alimafuyu.x >= canvasStart.width - 128) {
+      if (alimafuyu.x >= canvasStart.width) {
         alimafuyu.x = -(canvasStart.width * 1.1);
         alimafuyu.y = (Math.random() * (canvasStart.height / 4)) + 8;
       }
       else {
-        alimafuyu.x += (canvasStart.width / canvasStart.height) / 1.04;
+        alimafuyu.x += (canvasStart.width / canvasStart.height);
       }
     }
     else {

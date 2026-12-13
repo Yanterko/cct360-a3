@@ -30,6 +30,16 @@ button {
     font-weight: 900; 
 }
 
+img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+
 .volBtn {
     width: 7vh;
     height: 3vh;
