@@ -138,6 +138,8 @@ function originPackageShouldActivateMouse(event) {
 
 // Make a sound when the mouse hovers over the package.
 function originPackageShakeAction(event) {
+    aliExpressPkg.classList.remove("shake");
+    aliExpressPkg.classList.remove("shakeDouble");
     if (originPackageShouldActivateMouse(event) && sfxShake1.paused && sfxShake2.paused) {
         let sfxSelection = Math.round(Math.random() * 2);
         if (originShakes < 3) {
@@ -151,9 +153,16 @@ function originPackageShakeAction(event) {
                 sfxShake1.play();
             }
         }
-            originShakes += 1;
+        if (originShakes <= 1) {
+            aliExpressPkg.classList.add("shake");
+        }
+        else {
+            aliExpressPkg.classList.add("shakeDouble");
+        }
+        originShakes += 1;
         if (originShakes >= 3) {
             hintOriginPackageText.textContent = "Maybe this package has had enough shakes... (Click to open it up!)";
+            hintOriginPackageText.style.fontSize = "2.25vh";
         }
         if (originShakes == 4) {
             sectionOrigins1.hidden = true;
