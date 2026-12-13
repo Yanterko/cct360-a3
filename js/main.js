@@ -9,7 +9,7 @@ let volBtnMinus = document.getElementById("volumeMinusBtn");
 let volBtnPrompt = document.getElementById("volumePromptBtn");
 
 // Add elements that should be adjusted by the setVol() function here.
-let volElements = [document.getElementById("sectionStartSFXStar")];
+let volElements = [sfxStar, sfxShake1, sfxShake2, originVideo];
 
 let everyCanvas = [canvasStart, canvasOrigins1];
 

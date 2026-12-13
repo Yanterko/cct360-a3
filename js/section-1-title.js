@@ -42,7 +42,7 @@
 
   // The Mafuyu(s)
   let mafuyu = new Snowflake(-(canvasStart.width * 2), (Math.random() * (canvasStart.height / 2.5)) + 8, 1, 1, 10);
-  let alimafuyu = new Snowflake(-(canvasStart.width * 7.5), (Math.random() * (canvasStart.height / 1.2)) + 8, 1, 1, 10);
+  let alimafuyu = new Snowflake(-(canvasStart.width * 5 ), (Math.random() * (canvasStart.height / 1.2)) + 8, 1, 1, 10);
 
   function animateTitle() { 
     ctxStart.clearRect(0, 0, canvasStart.width, canvasStart.height);
@@ -57,11 +57,11 @@
     }
 
     // Drawing the Mafuyus
-    ctxStart.drawImage(mafuTitle, mafuyu.x, mafuyu.y, (canvasStart.height - 160), canvasStart.height - 352);
-    ctxStart.drawImage(mafuTitle2, alimafuyu.x, alimafuyu.y, (canvasStart.height - 160), canvasStart.height - 352);
+    ctxStart.drawImage(mafuTitle, mafuyu.x, mafuyu.y, canvasStart.height * .7, canvasStart.height * .7);
 
     // Draw snowflakes over Mafuyu
     if (!sTitleStartPressed) {
+      ctxStart.drawImage(mafuTitle2, alimafuyu.x, alimafuyu.y, canvasStart.height * .7, canvasStart.height * .7);
       for (let i=0; i<snowflakes; i++) {
           ctxStart.beginPath();
           ctxStart.fillStyle = "rgba(255, 255, 255, " + snowflakeList[i].opacity + ")";
@@ -95,7 +95,7 @@
         mafuyu.y = (Math.random() * (canvasStart.height / 2)) + 8;
       }
       else {
-        mafuyu.x += (canvasStart.width / canvasStart.height);
+        mafuyu.x += (canvasStart.height / 918) * 2;
       }
 
       // Move the other Mafuyu to the left side of the canvas once she's too far to the right
@@ -104,7 +104,7 @@
         alimafuyu.y = (Math.random() * (canvasStart.height / 4)) + 8;
       }
       else {
-        alimafuyu.x += (canvasStart.width / canvasStart.height);
+        alimafuyu.x += (canvasStart.height / 918) * 2;
       }
     }
     else {
@@ -157,9 +157,9 @@
 
   function startBtnPressed() {
     sTitleStartPressed = true;
-    mafuyu.x = -(canvasStart.width / 2.5);
+    mafuyu.x = -768;
     mafuyu.y = (canvasStart.height / 12);
-    alimafuyu.x = -(canvasStart.width / 2.5);
+    alimafuyu.x = -768;
     for (let i=0; i<snowflakes; i++) {
       snowflakeList[i].radius = Math.random() * 3;
       snowflakeList[i].x = Math.random() * canvasStart.width;

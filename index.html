@@ -14,28 +14,44 @@
         <img id="mafuTitle2" rel="preload" src="assets/alimafu.png" hidden>
         <audio id="sectionStartSFXStar" preload>
             <source src="assets/section-1-title/universfield-magic-spell-02-250240.mp3" type="audio/mpeg">
-            Couldn't play this sound
+            Couldn't play this sound..
         </audio>
     </div>
     <div class="section" id="sectionOrigins1" hidden>
         <canvas id="canvasOrigins1"></canvas>
         <img id="aliexpressPkg" rel="preload" src="assets/section-2-origins/aliexpress_package.png" hidden>
+        <audio id="sfxShake1" preload>
+            <source src="assets/section-2-origins/shake1.mp3" type="audio/mpeg">
+            Couldn't play this sound..
+        </audio>
+        <audio id="sfxShake2" preload>
+            <source src="assets/section-2-origins/shake2.mp3" type="audio/mpeg">
+            Couldn't play this sound..
+        </audio>
     </div>
     <div class="section" id="sectionOrigins2" hidden>
-        <video id="bgVideo" loop>
-        <!-- TODO: insert intro here -->
-        <!-- <source src="/lab05/assets/mafusubway.mp4" type="video/mp4"> -->
-        Your browser can't play this video D:
+        <video id="originVideo" preload>
+            <source src="assets/section-2-origins/origin.mp4" type="video/mp4">
+            Your browser can't play this video D:
         </video>
     </div>
     
 
     <!-- Popups -->
-    <div class="hint" id="hint-start">
+    <div class="hint hintTitle" id="hint-start">
         <h1 id="hint-start-title">mafuventures <span id="hint-start-title2">origin</span></h1>
         <p class="hintDesc">the origin story of my emotional support Mafuyu</p>
         <p class="hintDesc" id="hint-start-desc2"><strong>for optimal experience please use sounds!!</strong> (adjust in bottom-left corner)</p>
         <button id="startBtn">Start</button>
+    </div>
+
+    <div class="hint hintBottom" id="hintOriginPackage" hidden>
+        <p id="hintOriginPackageText">What could be in this package? (Try clicking on the package to shake it.)</p>
+    </div>
+
+    <div class="hint hintBottom hintNoBg" id="hintOriginMafu" hidden>
+        <h1 class="hintTitleText">MAFUYU GET!</h1>
+        <button id="originsNextBtn">Next</button>
     </div>
 
 

@@ -4,8 +4,26 @@ const canvasOrigins1 = document.getElementById("canvasOrigins1");
 const ctxOrigins1 = canvasOrigins1.getContext("2d");
 
 let aliExpressPkg = document.getElementById("aliexpressPkg");
+const sfxShake1 = document.getElementById("sfxShake1");
+const sfxShake2 = document.getElementById("sfxShake2");
+
+let hintOriginPackage = document.getElementById("hintOriginPackage");
+let hintOriginPackageText = document.getElementById("hintOriginPackageText");
+
+let hintOriginMafu = document.getElementById("hintOriginMafu");
+
+let originsNextBtn = document.getElementById("originsNextBtn");
+
+let sectionOrigins2 = document.getElementById("sectionOrigins2");
+let originVideo = document.getElementById("originVideo");
 
 let originCurrPart = 0;
+let originShakes = 0;
+
+let getMafuyuOpacity = 0;
+
+// TODO: change to 800 before submit
+let startDelay = 50;
 
 // [Current time, time to change to next scene]
 // A delay of 250 is about 1 second
@@ -30,7 +48,8 @@ class OriginText {
 }
 
 let originIntroText = new OriginText(0, 1, 0.005);
-let originPicOpacity = new OriginText(0, 1, 0.001);
+let originPicOpacity = new OriginText(0, 1, 0.005);
+let originHintOpacity = new OriginText(0, 1, 0.01);
 
 function animateOriginsWaitForStartLoop() {
     if (!sTitleRunning) {
@@ -67,7 +86,7 @@ function animateOrigins1() {
         originIntroText.opacity += originIntroText.opacitySpeed;
         if (originIntroText.opacity.toFixed(2) == originIntroText.opacityTarget.toFixed(2)) {
             originIntroDelay.currTime = 0;
-            originIntroDelay.targetTime = 500;
+            originIntroDelay.targetTime = startDelay;
             originIntroText.opacityTarget = 0;
             originCurrPart = 2;
         }
@@ -76,20 +95,78 @@ function animateOrigins1() {
         originIntroText.opacity -= originIntroText.opacitySpeed;
         if (originIntroText.opacity.toFixed(2) == originIntroText.opacityTarget.toFixed(2)) {
             originCurrPart = 4;
+            // Setting opacity/hidden-ness for the next part of this section
             canvasOrigins1.hidden = true;
             aliExpressPkg.style.opacity = originPicOpacity.opacity;
+            hintOriginPackage.style.opacity = originHintOpacity.opacity;
             aliExpressPkg.hidden = false;
+            hintOriginPackage.hidden = false;
         }
     }
 }
 
 function animateOrigins2() {
-    if (aliExpressPkg.style.opacity == aliExpressPkg.style.opacityTarget) {
+    if (aliExpressPkg.style.opacity >= originPicOpacity.opacityTarget) {
         originCurrPart = 5;
     }
     aliExpressPkg.style.opacity = originPicOpacity.opacity;
+    hintOriginPackage.style.opacity = originHintOpacity.opacity;
     originPicOpacity.opacity += originPicOpacity.opacitySpeed;
+    originHintOpacity.opacity += originHintOpacity.opacitySpeed;
 }
+
+// Return true if the mouse is in the correct position to activate
+// an event, or false otherwise
+function originPackageShouldActivateMouse(event) {
+    let mx = event.offsetX;
+    let my = event.offsetY;
+
+    // Relative to resolution of 500x359
+    let wScaleFactor = innerWidth / 500;
+    let hScaleFactor = innerHeight / 359;
+
+    // ..Now scaling the coordinates so that the position of the
+    // package matches up with these positions, regardless
+    // of screen resolution
+    let activationX1 = 114 * wScaleFactor;
+    let activationX2 = 352 * wScaleFactor;
+    let activationY1 = 24 * hScaleFactor;
+    let activationY2 = 320 * hScaleFactor;
+    
+    return mx >= activationX1 && mx <= activationX2 && my >= activationY1 && my <= activationY2;
+}
+
+// Make a sound when the mouse hovers over the package.
+function originPackageShakeAction(event) {
+    if (originPackageShouldActivateMouse(event) && sfxShake1.paused && sfxShake2.paused) {
+        let sfxSelection = Math.round(Math.random() * 2);
+        if (originShakes < 3) {
+            if (sfxSelection == 0) {
+                sfxShake1.play();
+            }
+            else if (sfxSelection == 1) {
+                sfxShake2.play();
+            }
+            else {
+                sfxShake1.play();
+            }
+        }
+            originShakes += 1;
+        if (originShakes >= 3) {
+            hintOriginPackageText.textContent = "Maybe this package has had enough shakes... (Click to open it up!)";
+        }
+        if (originShakes == 4) {
+            sectionOrigins1.hidden = true;
+            hintOriginPackage.hidden = true;
+            sectionOrigins2.hidden = false;
+            originVideo.play();
+            setTimeout(function() {hintOriginMafu.hidden = false;}, 6500);
+        }
+    }
+    
+}
+
+aliExpressPkg.onclick = originPackageShakeAction;
 
 function animateOrigins1Loop() {
     switch (originCurrPart) {
@@ -109,7 +186,7 @@ function animateOrigins1Loop() {
             requestAnimationFrame(animateOrigins2);
             break;
         case 5:
-            clearInterval(animateOrigins1Interval);
+            clearInterval(animateOrigins1Interval);  
         default:
             requestAnimationFrame(animateOriginsWait);
             break;
