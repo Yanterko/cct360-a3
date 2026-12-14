@@ -42,7 +42,7 @@
 
   // The Mafuyu(s)
   let mafuyu = new Snowflake(-(canvasStart.width * 2), (Math.random() * (canvasStart.height / 2.5)) + 8, 1, 1, 10);
-  let alimafuyu = new Snowflake(-(canvasStart.width * 5 ), (Math.random() * (canvasStart.height / 1.2)) + 8, 1, 1, 10);
+  let alimafuyu = new Snowflake(mafuyu.x - (canvasStart.width * 3.5), (Math.random() * (canvasStart.height / 1.2)) + 8, 1, 1, 10);
 
   function animateTitle() { 
     ctxStart.clearRect(0, 0, canvasStart.width, canvasStart.height);
@@ -91,7 +91,7 @@
 
       // Move Mafuyu to the left side of the canvas once she's too far to the right
       if (mafuyu.x >= canvasStart.width) {
-        mafuyu.x = -(canvasStart.width * 1.1);
+        mafuyu.x = -(canvasStart.width * 1.5);
         mafuyu.y = (Math.random() * (canvasStart.height / 2)) + 8;
       }
       else {
@@ -100,7 +100,7 @@
 
       // Move the other Mafuyu to the left side of the canvas once she's too far to the right
       if (alimafuyu.x >= canvasStart.width) {
-        alimafuyu.x = -(canvasStart.width * 1.1);
+        alimafuyu.x = mafuyu.x - canvasStart.width;
         alimafuyu.y = (Math.random() * (canvasStart.height / 4)) + 8;
       }
       else {

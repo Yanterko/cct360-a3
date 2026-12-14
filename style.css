@@ -121,7 +121,7 @@ button:active {
 }
 
 .hintBottom {
-    margin-top: 32vh;
+    margin-top: 28vh;
 }
 
 .hintInside {
@@ -152,11 +152,11 @@ button:active {
 
 .hintTitleText {
     font-family: "Chewy", sans-serif;
-    font-size: 6vw;
+    font-size: 12vh;
     line-height: 2vh;
-    margin-bottom: 2vh;
+    margin-bottom: 1vw;
     padding-bottom: 5vh;
-    width: 40vw;
+    width: 80vh;
 }
 
 .hintNoBg {

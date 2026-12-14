@@ -75,7 +75,7 @@ function animateOriginsWait() {
 // "It all started from one fateful order from AliExpress..."
 function animateOrigins1() {
     ctxOrigins1.clearRect(0, 0, canvasOrigins1.width, canvasOrigins1.height);
-    ctxOrigins1.font = "2vw DM Sans";
+    ctxOrigins1.font = "3.5vw DM Sans";
     ctxOrigins1.fillStyle = "rgba(255,255,255," + originIntroText.opacity + ")";
     ctxOrigins1.textBaseline = "middle"; 
     ctxOrigins1.textAlign = "center";
