@@ -8,6 +8,12 @@ let volBtnPlus = document.getElementById("volumePlusBtn");
 let volBtnMinus = document.getElementById("volumeMinusBtn");
 let volBtnPrompt = document.getElementById("volumePromptBtn");
 
+// Volume icons
+let volumeIconMute = document.getElementById("volumeIconMute");
+let volumeIconLow = document.getElementById("volumeIconLow");
+let volumeIconMed = document.getElementById("volumeIconMed");
+let volumeIconHigh = document.getElementById("volumeIconHigh");
+
 // Add elements that should be adjusted by the setVol() function here.
 let volElements = [sfxStar, sfxShake1, sfxShake2, originVideo];
 
@@ -46,10 +52,11 @@ function setVol() {
     for (let i=0; i<(volElements.length); i++) {
         volElements[i].volume = vol;
     }
-        volText.textContent = volSlider.value + "%"; 
-        if (volText.textContent == "0%") {
-            volText.textContent = "Muted";
-        }
+    volText.textContent = volSlider.value + "%"; 
+    if (volText.textContent == "0%") {
+        volText.textContent = "Muted";
+    }
+    updateVolIcon();
 }
 
 // Set volume with a user prompt
@@ -77,38 +84,39 @@ function setVolPrompt() {
             }
         }
     }
+    updateVolIcon();
     
 }
 
-// increment volume by 1 and update all volume elements accordingly
-function setVolPlus() {
-    let currVal = parseInt(volSlider.value);    // For some stupid reason volSlider.value is a string and if I don't have this
-                                                // then pressing the VolUp button brings it all the way up to 100
-    if (currVal < 100) {
-        for (let i=0; i<(volElements.length); i++) {
-            volElements[i].volume = vol + 0.01;
-        }
-        volSlider.value = currVal + 1;
-        volText.textContent = volSlider.value + "%"; 
-        if (volText.textContent == "0%") {
-            volText.textContent = "Muted";
-        }
+// Change the volume icons according to the current volume
+function updateVolIcon() {
+    const displayMode = "inline-block";
+    if (volSlider.value == 0) {
+        volumeIconMute.style.display = displayMode;
+        volumeIconLow.style.display = "none";
+        volumeIconMed.style.display = "none";
+        volumeIconHigh.style.display = "none";
+    }
+    else if (volSlider.value <= 33) {
+        volumeIconMute.style.display = "none";
+        volumeIconLow.style.display = displayMode;
+        volumeIconMed.style.display = "none";
+        volumeIconHigh.style.display = "none";
+    }
+    else if (volSlider.value <= 66) {
+        volumeIconMute.style.display = "none";
+        volumeIconLow.style.display = "none";
+        volumeIconMed.style.display = displayMode;
+        volumeIconHigh.style.display = "none";
+    }
+    else {
+        volumeIconMute.style.display = "none";
+        volumeIconLow.style.display = "none";
+        volumeIconMed.style.display = "none";
+        volumeIconHigh.style.display = displayMode;
     }
 }
-
-// Same thing as above but decrement by 1
-function setVolMinus() {
-    if (volSlider.value > 0) {
-        for (let i=0; i<(volElements.length); i++) {
-            volElements[i].volume = vol - 0.01;
-        }
-        volSlider.value -= 1;
-        volText.textContent = volSlider.value + "%"; 
-        if (volText.textContent == "0%") {
-            volText.textContent = "Muted";
-        }
-    }
-}
+updateVolIcon();
 
 function showReferences() {
     window.open("references.html", "References", "width=750, height=750, top=100, left=100, resizable=yes");

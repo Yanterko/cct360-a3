@@ -45,7 +45,8 @@
         <h1 id="hint-start-title">mafuventures <span id="hint-start-title2">origin</span></h1>
         <p>A semi-story about the emotional support Mafuyu</p>
         <p id="hint-start-desc2"><strong>for optimal experience please use sounds!!</strong> (adjust in bottom-left corner)</p>
-        <button id="startBtn" class="shadowed">Start</button>
+        <button id="startBtn" class="shadowed buttonTitle">Start</button>
+        <button id="referencesBtn" class="shadowed buttonTitle">References</button>
     </div>
 
     <div class="hint hintBottom" id="hintOriginPackage" hidden>
@@ -79,19 +80,18 @@
     <!-- TODO: Mafuventures section -->
 
 
-    <!-- Bottom bar menu (References and volume) -->
+    <!-- Bottom bar menu (Volume) -->
     <div class="bottomBtn">
-        <div class="bottomBtnIn">
-            <div class="contentSection">
-            <button id="referencesBtn">References</button>
-            </div>
-        </div>
         <div class="bottomBtnIn">
             <div class="contentSection" id="volumeSliderSection">
                 <div id="volumeSliderSectionIn">
-                <em aria-hidden="true">🔊</em> <span id="volumeSliderText">100%</span>
-                <input id="volSlider" type="range" min="0" max="100" value="100">
-                <button class="volBtn" id="volumePromptBtn">Input</button>
+                    <span id="volumeIconMute" aria-hidden="true"></span>
+                    <span id="volumeIconLow" aria-hidden="true"></span>
+                    <span id="volumeIconMed" aria-hidden="true"></span>
+                    <span id="volumeIconHigh" aria-hidden="true"></span>
+                     <span id="volumeSliderText">100%</span>
+                    <input id="volSlider" type="range" min="0" max="100" value="100">
+                    <button class="volBtn" id="volumePromptBtn">Input</button>
                 </div>
             </div>
         </div>
