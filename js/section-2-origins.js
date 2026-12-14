@@ -169,11 +169,14 @@ function originPackageShakeAction(event) {
             hintOriginPackage.hidden = true;
             sectionOrigins2.hidden = false;
             originVideo.play();
-            setTimeout(function() {hintOriginMafu.hidden = false;}, 6750);
+            setTimeout(function() {hintOriginMafu.hidden = false;
+                                   originsNextBtn.hidden = true;}, 6750);
+            setTimeout(function() {originsNextBtn.hidden = false;}, 8500);
         }
     }
     
 }
+
 
 aliExpressPkg.onclick = originPackageShakeAction;
 
