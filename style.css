@@ -257,13 +257,11 @@ button:active {
 
 .shake {
     animation: shake 0.5s;
-    animation-fill-mode: both;
 }
 
 .shakeDouble {
     animation: shake 0.25s;
     animation-iteration-count: 3;
-    animation-fill-mode: both;
 }
 
 .fadeIn {

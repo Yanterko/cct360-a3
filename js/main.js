@@ -15,7 +15,8 @@ let volumeIconMed = document.getElementById("volumeIconMed");
 let volumeIconHigh = document.getElementById("volumeIconHigh");
 
 // Add elements that should be adjusted by the setVol() function here.
-let volElements = [sfxStar, sfxShake1, sfxShake2, originVideo, bgmPostMafu, sfxSnap];
+let volElements = [sfxStar, sfxShake1, sfxShake2, originVideo, bgmPostMafu, sfxSnap,
+                   sfxBusBrake, adventureBusVideo, adventureBusVideoEnd];
 
 let everyCanvas = [canvasStart, canvasOrigins1];
 
