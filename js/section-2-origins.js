@@ -179,8 +179,10 @@ function originPackageShakeAction(event) {
             sectionOrigins2.hidden = false;
             originVideo.play();
             setTimeout(function() {hintOriginMafu.hidden = false;
+                                   hintOriginMafu.classList.add("moveUpHintBottom");
                                    originsNextBtn.hidden = true;}, 6750);
-            setTimeout(function() {originsNextBtn.hidden = false;}, 8500);
+            setTimeout(function() {originsNextBtn.hidden = false;
+                                   hintOriginMafu.classList.remove("moveUpHintBottom");}, 9200);
         }
     }
     
