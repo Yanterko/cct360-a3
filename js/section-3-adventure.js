@@ -27,10 +27,10 @@ let sfxBusBrake = document.getElementById("sfxBusBrake");
 function adventureActivateBus() {
     hintAdventureSelect.hidden = true;
     sfxSnap.play();
-
-    adventureBusVideoEnd.currentTime = 0;
+    
     adventureBusVideo.currentTime = 0;
-
+    adventureBusVideoEnd.currentTime = 0;
+    
     // Fade in the video for this section
     sectionAdventureBus.style.opacity = 0;
     sectionAdventureBus.classList.add("fadeIn");
@@ -61,12 +61,14 @@ function adventureBusEnd() {
     adventureBusVideo.hidden = true;
     adventureBusVideoEnd.hidden = false;
     adventureBusVideoEnd.play();
-
 }
 
 function adventureBusEnd2() {
     // Resetting the video positions so they can be replayed
     adventureBusVideoEnd.hidden = true;
+    sectionAdventureBus.hidden = true;
+    adventureBusVideo.hidden = false;
+    
     adventureSelectDone.style.display = "inline-block";
     hintAdventureSelect.style.opacity = 0;
     hintAdventureSelect.hidden = false;
