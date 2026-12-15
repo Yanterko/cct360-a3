@@ -9,7 +9,8 @@
 </head>
 <body id="laBody">
     <!-- Sections -->
-    <div class="section" id="sectionStart">
+     <!-- TODO: remove hidden tag here -->
+    <div class="section" id="sectionStart" hidden>
         <canvas id="canvasStart"></canvas>
         <img id="mafuTitle" rel="preload" src="assets/mafu.png" hidden>
         <img id="mafuTitle2" rel="preload" src="assets/alimafu.png" hidden>
@@ -29,7 +30,8 @@
     
 
     <!-- Popups -->
-    <div class="hint hintTitle" id="hint-start">
+     <!-- TODO: remove hidden tag here -->
+    <div class="hint hintTitle" id="hint-start" hidden>
         <h1 id="hint-start-title">mafuventures <span id="hint-start-title2">origin</span></h1>
         <p>A semi-story about the emotional support Mafuyu</p>
         <p id="hint-start-desc2"><strong>for optimal experience please use sounds!!</strong> (adjust in bottom-left corner)</p>
@@ -63,6 +65,34 @@
             <p id="hintOriginMafu3Text1">Turns out, she just <em>yearns</em> for adventures...</p>
             <p id="hintOriginMafu3Text2" style="opacity:0;">...and now it's your turn to come.</p>
             <button id="originsPostMafuNextBtn" class="shadowed" disabled style="opacity:0;">Letsa go!</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="hint hintNoBg" id="hintAdventureSelect">
+        <div class="hintInside">
+            <h1>Where to next, adventurer?</h1>
+            <div class="hintAdventureSelectInside" id="hintAdventureSelectInsideReg">
+                <div class="hintAdventureSelectInsideItem" id="adventureSelectBus">
+                    <img class="adventureSelectIcon" src="assets/section-3-adventure/bus.png">
+                    <p>Bus ride</p>
+                </div>
+                <div class="hintAdventureSelectInsideItem" id="adventureSelectHide">
+                    <img class="adventureSelectIcon" src="assets/section-3-adventure/hns.png">
+                    <p>Hide and seek</p>
+                </div>
+                <div class="hintAdventureSelectInsideItem" id="adventureSelectOtherMafu">
+                    <img class="adventureSelectIcon" src="assets/mafu.png">
+                    <p>Other Mafuyu</p>
+                </div>
+                <div class="hintAdventureSelectInsideItem" id="adventureSelectCalm">
+                    <img class="adventureSelectIcon" src="assets/section-3-adventure/water.png">
+                    <p>Calm water</p>
+                </div>
+                <div class="hintAdventureSelectInsideItem" id="adventureSelectDone">
+                    <img class="adventureSelectIcon" src="assets/section-3-adventure/check.png">
+                    <p>I'm done!</p>
+                </div>
             </div>
         </div>
     </div>

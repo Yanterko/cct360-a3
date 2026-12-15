@@ -64,7 +64,7 @@
 
 body {
     font-family: 'DM Sans', sans-serif;
-    font-size: 2vh;
+    font-size: 1.75vh;
     background-color: black;
     margin: 0;
     overflow: hidden;    /* I despise scrollbars */
@@ -319,3 +319,18 @@ button:active {
     width: 25rem;
 }
 
+.hintAdventureSelectInside {
+    display: block;
+}
+
+.hintAdventureSelectInsideItem {
+    display: inline-block;
+    width: 10vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.adventureSelectIcon {
+    width: 6vh;
+}
