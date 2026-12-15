@@ -23,6 +23,10 @@ let hintOriginMafu3Text2 = document.getElementById("hintOriginMafu3Text2");
 let sectionOrigins2 = document.getElementById("sectionOrigins2");
 let originVideo = document.getElementById("originVideo");
 
+let bgmPostMafu = document.getElementById("bgmPostMafu");
+
+let sfxSnap = document.getElementById("sfxSnap");
+
 let originCurrPart = 0;
 let originPostCurrPart = 0;
 let originShakes = 0;
@@ -193,6 +197,7 @@ function originPackageShakeAction(event) {
 function originPackagePostMafuAction() {
     // Fade out the previous section
     originsNextBtn.disabled = true;
+    bgmPostMafu.play();
     sectionOrigins2.classList.add("fadeOut");
     hintOriginMafu.classList.add("fadeOut");
     setTimeout(function() {sectionOrigins2.hidden=true; sectionOrigins2.classList.remove("fadeOut");}, 900);

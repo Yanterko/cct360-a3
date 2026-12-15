@@ -13,23 +13,11 @@
         <canvas id="canvasStart"></canvas>
         <img id="mafuTitle" rel="preload" src="assets/mafu.png" hidden>
         <img id="mafuTitle2" rel="preload" src="assets/alimafu.png" hidden>
-        <audio id="sectionStartSFXStar" preload>
-            <source src="assets/section-1-title/universfield-magic-spell-02-250240.mp3" type="audio/mpeg">
-            Couldn't play this sound..
-        </audio>
     </div>
 
     <div class="section" id="sectionOrigins1" hidden>
         <canvas id="canvasOrigins1"></canvas>
         <img id="aliexpressPkg" class="absolute" rel="preload" src="assets/section-2-origins/aliexpress_package.png" hidden>
-        <audio id="sfxShake1" preload>
-            <source src="assets/section-2-origins/shake1.mp3" type="audio/mpeg">
-            Couldn't play this sound..
-        </audio>
-        <audio id="sfxShake2" preload>
-            <source src="assets/section-2-origins/shake2.mp3" type="audio/mpeg">
-            Couldn't play this sound..
-        </audio>
     </div>
 
     <div class="section" id="sectionOrigins2" hidden>
@@ -98,15 +86,33 @@
             </div>
         </div>
     </div>
-    <!-- <audio id="bgAudio" loop>
-        <source src="/lab05/assets/soundscape.mp3" type="audio/mpeg">
-        Your browser can't play this sound D:
-    </audio> -->
-    <!-- Keyboard sounds -->
-    <!-- <audio id="abgKeyboard1">
-        <source src="/lab05/assets/abgk0.ogg">
-        Your browser can't play this sound either!! What a sad life :((
-    </audio> -->
+    
+    <!-- Sound effects -->
+    <audio id="sectionStartSFXStar" preload hidden>
+            <source src="assets/section-1-title/universfield-magic-spell-02-250240.mp3" type="audio/mpeg">
+            Couldn't play this sound..
+    </audio>
+
+    <!-- Sound effects - origins -->
+    <audio id="sfxShake1" preload hidden>
+        <source src="assets/section-2-origins/shake1.mp3" type="audio/mpeg">
+        Couldn't play this sound..
+    </audio>
+    <audio id="sfxShake2" preload hidden>
+        <source src="assets/section-2-origins/shake2.mp3" type="audio/mpeg">
+        Couldn't play this sound..
+    </audio>
+    <!-- Kevin MacLeod - Gymnopedie No 1 -->
+    <audio id="bgmPostMafu" preload hidden>
+        <source src="assets/section-2-origins/gymnopedia_no_1.mp3" type="audio/mpeg">
+        Couldn't play this sound..
+    </audio>
+    <audio id="sfxSnap" preload hidden>
+        <source src="assets/section-2-origins/snap.mp3" type="audio/mpeg">
+        Couldn't play this sound..
+    </audio>
+
+
     <script src="js/section-1-title.js"></script>
     <script src="js/section-2-origins.js"></script>
     <script src="js/section-3-adventure.js"></script>
