@@ -16,6 +16,7 @@ function adventureTransitionAction() {
     setTimeout(function() {hintAdventureSelect.hidden = false;}, 500);
 }
 
+originsPostMafuNextBtn.addEventListener("click", adventureTransitionAction);
 
 /* Bus adventure */
 let sectionAdventureBus = document.getElementById("sectionAdventureBus");
@@ -68,7 +69,7 @@ function adventureBusEnd2() {
     adventureBusVideoEnd.hidden = true;
     sectionAdventureBus.hidden = true;
     adventureBusVideo.hidden = false;
-    
+
     adventureSelectDone.style.display = "inline-block";
     hintAdventureSelect.style.opacity = 0;
     hintAdventureSelect.hidden = false;
@@ -88,5 +89,3 @@ adventureBusVideo.addEventListener("ended", adventureBusEnd);
 
 // Prepare to return back to the adventure selection when the end video ends
 adventureBusVideoEnd.addEventListener("ended", adventureBusEnd2);
-
-originsPostMafuNextBtn.addEventListener("click", adventureTransitionAction);
