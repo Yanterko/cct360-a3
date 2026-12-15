@@ -11,13 +11,20 @@ let hintOriginPackage = document.getElementById("hintOriginPackage");
 let hintOriginPackageText = document.getElementById("hintOriginPackageText");
 
 let hintOriginMafu = document.getElementById("hintOriginMafu");
-
 let originsNextBtn = document.getElementById("originsNextBtn");
+
+let hintOriginMafu2 = document.getElementById("hintOriginMafu2");
+let hintOriginMafu2Text2 = document.getElementById("hintOriginMafu2Text2");
+
+let hintOriginMafu3 = document.getElementById("hintOriginMafu3");
+let hintOriginMafu3Image = document.getElementById("hintOriginMafu3Image");
+let hintOriginMafu3Text2 = document.getElementById("hintOriginMafu3Text2");
 
 let sectionOrigins2 = document.getElementById("sectionOrigins2");
 let originVideo = document.getElementById("originVideo");
 
 let originCurrPart = 0;
+let originPostCurrPart = 0;
 let originShakes = 0;
 
 let getMafuyuOpacity = 0;
@@ -50,6 +57,8 @@ class OriginText {
 let originIntroText = new OriginText(0, 1, 0.005);
 let originPicOpacity = new OriginText(0, 1, 0.005);
 let originHintOpacity = new OriginText(0, 1, 0.01);
+
+let originPostPart1Opacity
 
 function animateOriginsWaitForStartLoop() {
     if (!sTitleRunning) {
@@ -178,7 +187,36 @@ function originPackageShakeAction(event) {
 }
 
 
+
+function originPackagePostMafuAction() {
+    // Fade out the previous section
+    originsNextBtn.disabled = true;
+    sectionOrigins2.classList.add("fadeOut");
+    hintOriginMafu.classList.add("fadeOut");
+    setTimeout(function() {sectionOrigins2.hidden=true; sectionOrigins2.classList.remove("fadeOut");}, 900);
+    setTimeout(function() {hintOriginMafu.hidden=true; hintOriginMafu.classList.remove("fadeOut");}, 900);
+
+    // Fade in the next section
+    hintOriginMafu2.hidden = false;
+    hintOriginMafu2.classList.add("fadeIn");
+    setTimeout(function() {hintOriginMafu2.style.opacity=1; hintOriginMafu2.classList.remove("fadeIn");}, 900);
+    setTimeout(function() {hintOriginMafu2Text2.hidden=false;}, 3000);
+
+    // After a bit, cut to the next section
+    setTimeout(function() {hintOriginMafu2.hidden=true;}, 5100);
+    setTimeout(function() {hintOriginMafu3.hidden=false;}, 5500);
+    // ...fading in the image
+    setTimeout(function() {hintOriginMafu3Image.classList.add("fadeIn2s");}, 6900);
+    setTimeout(function() {hintOriginMafu3Image.classList.remove("fadeIn2s");
+                           hintOriginMafu3Image.style.opacity=1;}, 6900+1900);
+    setTimeout(function() {hintOriginMafu3Text2.style.opacity=1;}, 6900+1900+500);
+    setTimeout(function() {originsPostMafuNextBtn.style.opacity=1;
+                           originsPostMafuNextBtn.disabled=false;}, 6900+1900+500+1000);
+}
+
+
 aliExpressPkg.onclick = originPackageShakeAction;
+originsNextBtn.onclick = originPackagePostMafuAction;
 
 function animateOrigins1Loop() {
     switch (originCurrPart) {
