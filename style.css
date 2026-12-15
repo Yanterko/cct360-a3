@@ -307,6 +307,10 @@ button:active {
     100% {margin-top: 28vh;}
 }
 
+@keyframes adventureSelectHover {
+    100% {transform: scale(115%, 115%);}
+}
+
 #hintOriginMafu2 {
     height: 23rem;
 }
@@ -329,6 +333,12 @@ button:active {
     align-items: center;
     justify-content: center;
     text-align: center;
+}
+
+.hintAdventureSelectInsideItem:hover {
+    animation: adventureSelectHover 0.75s;
+    animation-fill-mode: both;
+    cursor: pointer;
 }
 
 .adventureSelectIcon {
