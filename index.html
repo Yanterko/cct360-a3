@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <meta name="darkreader-lock">
 </head>
-<body id="laBody">
+<body>
     <!-- Sections -->
      <!-- TODO: remove hidden tag here -->
     <div class="section" id="sectionStart" hidden>
@@ -37,6 +37,15 @@
             <source src="assets/section-3-adventure/mafubus/mafubus-end.mp4" type="video/mp4">
             Your browser can't play this video D:
         </video>
+    </div>
+
+    <div class="section" id="sectionAdventureHns1" hidden>
+        <img id="imgHns1" class="absolute" rel="preload" src="assets/section-3-adventure/mafuhide/hns1.jpg">
+    </div>
+
+    <div class="section" id="sectionAdventureHns2" hidden>
+        <img id="imgHns2" class="absolute" rel="preload" src="assets/section-3-adventure/mafuhide/hns2.jpg">
+        <img id="imgHns2Found" class="absolute hideAndSeekFind2" rel="preload" src="assets/section-3-adventure/mafuhide/hns2found.jpg" hidden>
     </div>
     
 
@@ -82,6 +91,11 @@
 
     <div class="hint hintBottom" id="hintAdventureBus" hidden>
         <p id="hintAdventureBusText">Click/tap and hold the screen to get the bus moving!</p>
+    </div>
+
+    <div class="hint hintBottom hintNoBg" id="hintAdventureHnsFound" hidden>
+        <h1 class="hintTitleText">MAFUYU FOUND!</h1>
+        <button id="hnsNextBtn" class="shadowed" hidden>Next</button>
     </div>
 
     <div class="hint hintNoBg" id="hintAdventureSelect">
@@ -147,13 +161,14 @@
         <source src="assets/sfx/shake2.mp3" type="audio/mpeg">
         Couldn't play this sound..
     </audio>
-    <!-- Kevin MacLeod - Gymnopedie No 1 -->
-    <audio id="bgmPostMafu" preload hidden>
-        <source src="assets/bgm/gymnopedia_no_1.mp3" type="audio/mpeg">
-        Couldn't play this sound..
-    </audio>
+
     <audio id="sfxSnap" preload hidden>
         <source src="assets/sfx/snap.mp3" type="audio/mpeg">
+        Couldn't play this sound..
+    </audio>
+
+    <audio id="sfxFanfare" preload hidden>
+        <source src="assets/sfx/fanfare.mp3" type="audio/mpeg">
         Couldn't play this sound..
     </audio>
 
@@ -164,11 +179,22 @@
     </audio>
      
 
+    <!-- Kevin MacLeod - Gymnopedie No 1 -->
+    <audio id="bgmPostMafu" preload hidden>
+        <source src="assets/bgm/gymnopedia_no_1.mp3" type="audio/mpeg">
+        Couldn't play this sound..
+    </audio>
+
+    <audio id="bgmHideAndSeek" preload hidden loop>
+        <source src="assets/bgm/fast_talkin.mp3" type="audio/mpeg">
+        Couldn't play this sound..
+    </audio>
 
     <script src="js/section-1-title.js"></script>
     <script src="js/section-2-origins.js"></script>
     <script src="js/section-3-adventure.js"></script>
     <script src="js/section-3-adventure-bus.js"></script>
+    <script src="js/section-3-adventure-hns.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

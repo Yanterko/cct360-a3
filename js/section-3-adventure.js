@@ -10,6 +10,7 @@ let adventureSelectDone = document.getElementById("adventureSelectDone");
 
 // Button action to transition to this section from the last section
 function adventureTransitionAction() {
+    sfxSnap.currentTime = 0;
     sfxSnap.play();
     setTimeout(function() {bgmPostMafu.pause();}, 200);
     hintOriginMafu3.hidden = true;

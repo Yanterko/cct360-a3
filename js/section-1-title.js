@@ -16,6 +16,7 @@
   let sTitleStartPressed = false;
   let sTitleRemovingStars = false;
 
+  let sfxSnap = document.getElementById("sfxSnap");
 
   let sTitleMafuyuSpeed = 2;
 
@@ -156,6 +157,8 @@
   }
 
   function startBtnPressed() {
+    sfxSnap.currentTime = 0;
+    sfxSnap.play();
     sTitleStartPressed = true;
     mafuyu.x = -768;
     mafuyu.y = (canvasStart.height / 12);
@@ -166,8 +169,10 @@
       snowflakeList[i].y = Math.random() * canvasStart.height;
       snowflakeList[i].opacityFinal = 1;
     }
-    sfxStar.play();
+    setTimeout(function () {sfxStar.play();}, 250);
   }
 
   startBtn.addEventListener("click", startBtnPressed);
   let animateTitleInterval = setInterval(animateTitleLoop, 2);
+  sfxSnap.addEventListener("ended", function () {sfxSnap.currentTime = 0;});
+  sfxStar.addEventListener("ended", function () {sfxStar.currentTime = 0;});

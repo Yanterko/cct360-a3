@@ -7,6 +7,7 @@ let sfxBusBrake = document.getElementById("sfxBusBrake");
 
 function adventureActivateBus() {
     hintAdventureSelect.hidden = true;
+    sfxSnap.currentTime = 0;
     sfxSnap.play();
     
     adventureBusVideo.currentTime = 0;

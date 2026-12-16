@@ -25,8 +25,6 @@ let originVideo = document.getElementById("originVideo");
 
 let bgmPostMafu = document.getElementById("bgmPostMafu");
 
-let sfxSnap = document.getElementById("sfxSnap");
-
 let originCurrPart = 0;
 let originPostCurrPart = 0;
 let originShakes = 0;
@@ -130,21 +128,21 @@ function animateOrigins2() {
 
 // Return true if the mouse is in the correct position to activate
 // an event, or false otherwise
-function originPackageShouldActivateMouse(event) {
+function shouldActivateMouse(event, x1, x2, y1, y2, wS, hS) {
     let mx = event.offsetX;
     let my = event.offsetY;
 
-    // Relative to resolution of 500x359
-    let wScaleFactor = innerWidth / 500;
-    let hScaleFactor = innerHeight / 359;
+    // Relative to resolution of wS x hS
+    let wScaleFactor = innerWidth / wS;
+    let hScaleFactor = innerHeight / hS;
 
     // ..Now scaling the coordinates so that the position of the
     // package matches up with these positions, regardless
     // of screen resolution
-    let activationX1 = 114 * wScaleFactor;
-    let activationX2 = 352 * wScaleFactor;
-    let activationY1 = 24 * hScaleFactor;
-    let activationY2 = 320 * hScaleFactor;
+    let activationX1 = x1 * wScaleFactor;
+    let activationX2 = x2 * wScaleFactor;
+    let activationY1 = y1 * hScaleFactor;
+    let activationY2 = y2 * hScaleFactor;
     
     return mx >= activationX1 && mx <= activationX2 && my >= activationY1 && my <= activationY2;
 }
@@ -153,7 +151,7 @@ function originPackageShouldActivateMouse(event) {
 function originPackageShakeAction(event) {
     aliExpressPkg.classList.remove("shake");
     aliExpressPkg.classList.remove("shakeDouble");
-    if (originPackageShouldActivateMouse(event) && sfxShake1.paused && sfxShake2.paused) {
+    if (shouldActivateMouse(event, 114, 352, 24, 320, 500, 359) && sfxShake1.paused && sfxShake2.paused) {
         let sfxSelection = Math.round(Math.random() * 2);
         if (originShakes < 3) {
             if (sfxSelection == 0) {
