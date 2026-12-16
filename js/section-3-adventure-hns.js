@@ -13,14 +13,24 @@ let imgHns1 = document.getElementById("imgHns1");
 let imgHns2 = document.getElementById("imgHns2");
 let imgHns2Found = document.getElementById("imgHns2Found");
 
+/* Hint */
+let hintAdventureHns = document.getElementById("hintAdventureHns");
+
+let hnsVariant1Found = false;
+let hnsVariant2Found = false;
+
 function adventureActivateHns() {
     hintAdventureSelect.hidden = true;
     sfxSnap.currentTime = 0;
     sfxSnap.play();
     
+    hintAdventureHns.hidden = false;
+    setTimeout(function() {hintAdventureHns.hidden = true;}, 4000);
+
     let adventureHnsRandomChoice = Math.floor(Math.random() * 2);
 
     if (adventureHnsRandomChoice == 0) {
+        hnsVariant1Found = false;
         imgHns1.classList.remove("hideAndSeekFind1");
         bgmHideAndSeek.currentTime = 0;
         sectionAdventureHns1.style.opacity = 0;
@@ -31,6 +41,8 @@ function adventureActivateHns() {
                                sectionAdventureHns1.classList.remove("fadeIn");}, 1000);
     }
     else {
+        hnsVariant2Found = false;
+        imgHns2.hidden = false;
         imgHns2Found.hidden = true;
         imgHns2Found.classList.remove("hideAndSeekFind2");
         bgmHideAndSeek.currentTime = 0;
@@ -42,11 +54,14 @@ function adventureActivateHns() {
                                sectionAdventureHns2.classList.remove("fadeIn");}, 1000);
     }
     
+    
 }
 
 function adventureHnsVariant1(event) {
     // Found the mafuyu(s)!
-    if (shouldActivateMouse(event, 907, 1015, 590, 658, 1920, 1080)) {
+    if (shouldActivateMouse(event, 907, 1015, 590, 658, 1920, 1080) && !hnsVariant1Found && hintAdventureHns.hidden) {
+        hintAdventureHns.hidden = true;
+        hnsVariant1Found = true;
         sfxFanfare.currentTime = 0;
         sfxFanfare.play();
         bgmHideAndSeek.pause();
@@ -62,7 +77,9 @@ function adventureHnsVariant1(event) {
 
 function adventureHnsVariant2(event) {
     // Found the mafuyu(s)!
-    if (shouldActivateMouse(event, 984, 1125, 145, 343, 1920, 1080)) {
+    if (shouldActivateMouse(event, 494, 591, 115, 303, 1000, 736) && !hnsVariant2Found && hintAdventureHns.hidden) {
+        hintAdventureHns.hidden = true;
+        hnsVariant2Found = true;
         sfxFanfare.currentTime = 0;
         sfxFanfare.play();
         bgmHideAndSeek.pause();
@@ -84,6 +101,8 @@ function adventureHnsEnd() {
     sfxSnap.play();
     sectionAdventureHns1.hidden = true;
     sectionAdventureHns2.hidden = true;
+    hnsVariant1Found = false;
+    hnsVariant2Found = false;
     hintAdventureHnsFound.hidden = true;
 
     adventureSelectDone.style.display = "inline-block";

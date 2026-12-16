@@ -232,7 +232,7 @@ button:active {
 
 .hintTitleText {
     font-family: "Chewy", sans-serif;
-    font-size: 10vh;
+    font-size: 9vh;
     line-height: 2vh;
     margin-bottom: 1vw;
     padding-bottom: 5vh;
@@ -337,7 +337,7 @@ button:active {
 
 @keyframes hideAndSeekFind2 {
     0% {transform: translate(0, 0) scale(1);}
-    100% {transform: translate(0, 0) scale(1.5);}
+    100% {transform: translate(0, 0) scale(2.25);}
 }
 
 #hintOriginMafu2 {

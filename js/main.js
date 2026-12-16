@@ -120,6 +120,29 @@ function updateVolIcon() {
 }
 updateVolIcon();
 
+// Return true if the mouse is in the correct position to activate
+// an event, or false otherwise.
+// Used for the various "click on x" interactions that are in this experience
+function shouldActivateMouse(event, x1, x2, y1, y2, wS, hS) {
+    let mx = event.offsetX;
+    let my = event.offsetY;
+
+    // Relative to resolution of wS x hS
+    let wScaleFactor = innerWidth / wS;
+    let hScaleFactor = innerHeight / hS;
+
+    // ..Now scaling the coordinates (with a slight buffer) 
+    // so that the position of the
+    // package matches up with these positions, regardless
+    // of screen resolution
+    let activationX1 = (x1 * wScaleFactor) / 1.1;
+    let activationX2 = (x2 * wScaleFactor) * 1.1;
+    let activationY1 = (y1 * hScaleFactor) / 1.1;
+    let activationY2 = (y2 * hScaleFactor) * 1.1;
+    
+    return mx >= activationX1 && mx <= activationX2 && my >= activationY1 && my <= activationY2;
+}
+
 function showReferences() {
     window.open("references.html", "References", "width=750, height=750, top=100, left=100, resizable=yes");
 }

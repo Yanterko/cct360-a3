@@ -126,26 +126,6 @@ function animateOrigins2() {
     originHintOpacity.opacity += originHintOpacity.opacitySpeed;
 }
 
-// Return true if the mouse is in the correct position to activate
-// an event, or false otherwise
-function shouldActivateMouse(event, x1, x2, y1, y2, wS, hS) {
-    let mx = event.offsetX;
-    let my = event.offsetY;
-
-    // Relative to resolution of wS x hS
-    let wScaleFactor = innerWidth / wS;
-    let hScaleFactor = innerHeight / hS;
-
-    // ..Now scaling the coordinates so that the position of the
-    // package matches up with these positions, regardless
-    // of screen resolution
-    let activationX1 = x1 * wScaleFactor;
-    let activationX2 = x2 * wScaleFactor;
-    let activationY1 = y1 * hScaleFactor;
-    let activationY2 = y2 * hScaleFactor;
-    
-    return mx >= activationX1 && mx <= activationX2 && my >= activationY1 && my <= activationY2;
-}
 
 // Make a sound when the mouse hovers over the package.
 function originPackageShakeAction(event) {
