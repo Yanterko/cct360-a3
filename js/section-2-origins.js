@@ -31,8 +31,7 @@ let originShakes = 0;
 
 let getMafuyuOpacity = 0;
 
-// TODO: change to 800 before submit
-let startDelay = 50;
+let startDelay = 800;
 
 // [Current time, time to change to next scene]
 // A delay of 250 is about 1 second
@@ -128,10 +127,14 @@ function animateOrigins2() {
 
 
 // Make a sound when the mouse hovers over the package.
+// function originPackageShakeAction(event) {
+//     alert(event.offsetX + " " + event.offsetY);
+// }
+
 function originPackageShakeAction(event) {
     aliExpressPkg.classList.remove("shake");
     aliExpressPkg.classList.remove("shakeDouble");
-    if (shouldActivateMouse(event, 114, 352, 24, 320, 500, 359) && sfxShake1.paused && sfxShake2.paused) {
+    if (shouldActivateMouse(event, 300, 1304, 80, 786, 1920, 1080) && sfxShake1.paused && sfxShake2.paused) {
         let sfxSelection = Math.round(Math.random() * 2);
         if (originShakes < 3) {
             if (sfxSelection == 0) {
@@ -173,6 +176,9 @@ function originPackageShakeAction(event) {
 
 
 function originPackagePostMafuAction() {
+    sfxSnap.currentTime = 0;
+    sfxSnap.play();
+
     // Fade out the previous section
     originsNextBtn.disabled = true;
     bgmPostMafu.play();

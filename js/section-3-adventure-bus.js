@@ -40,6 +40,7 @@ function adventureBusStop() {
 }
 
 function adventureBusEnd() {
+    adventureCount++;
     adventureBusVideo.hidden = true;
     adventureBusVideoEnd.hidden = false;
     adventureBusVideoEnd.play();

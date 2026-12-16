@@ -101,6 +101,7 @@ function adventureHnsVariant2(event) {
 }
 
 function adventureHnsEnd() {
+    adventureCount++;
     sfxSnap.currentTime = 0;
     sfxSnap.play();
     sectionAdventureHns1.hidden = true;

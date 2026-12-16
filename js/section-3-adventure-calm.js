@@ -20,6 +20,7 @@ function adventureActivateCalm() {
 }
 
 function adventureCalmEnd() {
+    adventureCount++;
     sfxSnap.currentTime = 0;
     sfxSnap.play();
 

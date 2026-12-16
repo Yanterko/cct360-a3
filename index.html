@@ -9,8 +9,7 @@
 </head>
 <body>
     <!-- Sections -->
-     <!-- TODO: remove hidden tag here -->
-    <div class="section" id="sectionStart" hidden>
+    <div class="section" id="sectionStart">
         <canvas id="canvasStart"></canvas>
         <img id="mafuTitle" rel="preload" src="assets/mafu.png" hidden>
         <img id="mafuTitle2" rel="preload" src="assets/alimafu.png" hidden>
@@ -61,14 +60,18 @@
             Your browser can't play this video D:
         </video>
     </div>
+
+    <div class="section" id="sectionEnd" hidden>
+        <img id="imgEnd1" class="absolute" rel="preload" src="assets/section-4-end/ending1.jpg">
+        <img id="imgEnd2" class="absolute" rel="preload" src="assets/section-4-end/ending2.jpg" hidden>
+    </div>
     
 
 
 
 
     <!-- Popups -->
-     <!-- TODO: remove hidden tag here -->
-    <div class="hint hintTitle" id="hint-start" hidden>
+    <div class="hint hintTitle" id="hint-start">
         <h1 id="hint-start-title">mafuventures <span class="hint-start-title2">origin</span></h1>
         <p>A semi-story about the emotional support Mafuyu</p>
         <p id="hint-start-desc2"><strong>for optimal experience please use sounds!!</strong> (adjust in bottom-left corner)</p>
@@ -83,6 +86,13 @@
     <div class="hint hintBottom hintNoBg" id="hintOriginMafu" hidden>
         <h1 class="hintTitleText">MAFUYU GET!</h1>
         <button id="originsNextBtn" class="shadowed" hidden>Next</button>
+    </div>
+
+    <div class="hint hintBottom hintNoBg" id="hintEnd" hidden>
+        <h1 class="hintTitleText2">Thanks for coming!</h1>
+        <p>You went on a total of <span id="endPlayCountText">0 adventures.</span> How incredible!</p>
+        <button id="endBackBtn" class="shadowed">Adventures list</button>
+        <button id="endRestartBtn" class="shadowed">Back to start</button>
     </div>
 
     <div class="hint hintNoBg" id="hintOriginMafu2" hidden style="opacity: 0;">
@@ -125,7 +135,7 @@
         <button id="otherMafuNextBtn" class="shadowed" hidden>Next</button>
     </div>
 
-    <div class="hint hintNoBg" id="hintAdventureSelect">
+    <div class="hint hintNoBg" id="hintAdventureSelect" hidden>
         <div class="hintInside">
             <h1>Where to next, adventurer?</h1>
             <div class="hintAdventureSelectInside" id="hintAdventureSelectInsideReg">
@@ -149,15 +159,13 @@
                     <img class="adventureSelectIcon" src="assets/section-3-adventure/water.png">
                     <p>Calm</p>
                 </div>
-                <div class="hintAdventureSelectInsideItem" id="adventureSelectDone" style="display: none;">
+                <div class="hintAdventureSelectInsideItem" id="adventureSelectDone" hidden>
                     <img class="adventureSelectIcon" src="assets/section-3-adventure/check.png">
                     <p>I'm done!</p>
                 </div>
             </div>
         </div>
     </div>
-
-    <!-- TODO: Mafuventures section -->
 
 
     <!-- Bottom bar menu (Volume) -->
@@ -216,8 +224,15 @@
         Couldn't play this sound..
     </audio>
 
+    <!-- Kevin MacLeod - Fast Talkin -->
     <audio id="bgmHideAndSeek" preload hidden loop>
         <source src="assets/bgm/fast_talkin.mp3" type="audio/mpeg">
+        Couldn't play this sound..
+    </audio>
+
+    <!-- Kevin MacLeod - Evening -->
+     <audio id="bgmEnd" preload hidden loop>
+        <source src="assets/bgm/evening.mp3" type="audio/mpeg">
         Couldn't play this sound..
     </audio>
 
@@ -228,6 +243,7 @@
     <script src="js/section-3-adventure-hns.js"></script>
     <script src="js/section-3-adventure-other.js"></script>
     <script src="js/section-3-adventure-calm.js"></script>
+    <script src="js/section-4-end.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

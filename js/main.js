@@ -17,9 +17,13 @@ let volumeIconHigh = document.getElementById("volumeIconHigh");
 // Add elements that should be adjusted by the setVol() function here.
 let volElements = [sfxStar, sfxShake1, sfxShake2, originVideo, bgmPostMafu, sfxSnap,
                    sfxBusBrake, adventureBusVideo, adventureBusVideoEnd,
-                   bgmHideAndSeek, sfxFanfare, adventureOtherMafuVid, adventureCalmVid];
+                   bgmHideAndSeek, sfxFanfare, adventureOtherMafuVid, adventureCalmVid,
+                   bgmEnd];
 
 let everyCanvas = [canvasStart, canvasOrigins1];
+
+// Adventure count
+let adventureCount = 0;
 
 function setcanvasSize() {
   for (let i=0; i<everyCanvas.length; i++) {

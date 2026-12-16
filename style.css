@@ -239,10 +239,19 @@ button:active {
     width: 80vh;
 }
 
+.hintTitleText2 {
+    font-family: "Chewy", sans-serif;
+    font-size: 6vh;
+    line-height: 2vh;
+    margin-bottom: 1vw;
+    padding-bottom: 5vh;
+    width: 80vh;
+}
+
 .hintNoBg {
     background-color: #00000000;
     color: white;
-    text-shadow: 0.2vw 0.2vw 1vw black, 0.2vw 0.2vw 1vw #8888cc, 0.2vw 0.2vw 1vw black, 0.2vw 0.2vw 1vw black;
+    text-shadow: 0.2vw 0.2vw 1.5vw black, 0.2vw 0.2vw 1.5vw #8888cc, 0.2vw 0.2vw 1.5vw black, 0.2vw 0.2vw 1.5vw black, 0.2vw 0.2vw 1.5vw black, 0.2vw 0.2vw 1.5vw black;
 }
 
 .hint-start-title2 {

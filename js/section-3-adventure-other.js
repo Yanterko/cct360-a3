@@ -23,6 +23,7 @@ function adventureActivateOtherMafu() {
 }
 
 function adventureOtherMafuEnd() {
+    adventureCount++;
     sfxSnap.currentTime = 0;
     sfxSnap.play();
 
@@ -30,7 +31,7 @@ function adventureOtherMafuEnd() {
     hintAdventureOtherMafuFound.hidden = true;
     
     adventureSelectCalm.style.display = "inline-block";
-    adventureSelectCalm.opacity = 1;
+    adventureSelectOtherMafu.style.display = "none";
 
     adventureSelectDone.style.display = "inline-block";
     hintAdventureSelect.style.opacity = 0;
