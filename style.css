@@ -245,10 +245,15 @@ button:active {
     text-shadow: 0.2vw 0.2vw 1vw black, 0.2vw 0.2vw 1vw #8888cc, 0.2vw 0.2vw 1vw black, 0.2vw 0.2vw 1vw black;
 }
 
-#hint-start-title2 {
+.hint-start-title2 {
     font-family: "DM Sans", sans-serif;
     font-size: 40%;
     margin-left: -1vw;
+}
+
+.hint-start-title3 {
+    font-family: "DM Sans", sans-serif;
+    margin-bottom: -2vh;
 }
 
 #hint-start-desc2 {

@@ -47,12 +47,22 @@
         <img id="imgHns2" class="absolute" rel="preload" src="assets/section-3-adventure/mafuhide/hns2.jpg">
         <img id="imgHns2Found" class="absolute hideAndSeekFind2" rel="preload" src="assets/section-3-adventure/mafuhide/hns2found.jpg" hidden>
     </div>
+
+    <div class="section" id="sectionAdventureOtherMafu" hidden>
+        <video id="adventureOtherMafuVid" preload>
+            <source src="assets/section-3-adventure/mafuother/mafuother.mp4" type="video/mp4">
+            Your browser can't play this video D:
+        </video>
+    </div>
     
+
+
+
 
     <!-- Popups -->
      <!-- TODO: remove hidden tag here -->
     <div class="hint hintTitle" id="hint-start" hidden>
-        <h1 id="hint-start-title">mafuventures <span id="hint-start-title2">origin</span></h1>
+        <h1 id="hint-start-title">mafuventures <span class="hint-start-title2">origin</span></h1>
         <p>A semi-story about the emotional support Mafuyu</p>
         <p id="hint-start-desc2"><strong>for optimal experience please use sounds!!</strong> (adjust in bottom-left corner)</p>
         <button id="startBtn" class="shadowed buttonTitle">Start</button>
@@ -100,6 +110,12 @@
     <div class="hint hintBottom hintNoBg" id="hintAdventureHnsFound" hidden>
         <h1 class="hintTitleText">MAFUYU FOUND!</h1>
         <button id="hnsNextBtn" class="shadowed" hidden>Next</button>
+    </div>
+
+    <div class="hint hintBottom hintNoBg" id="hintAdventureOtherMafuFound" hidden>
+        <h1 class="hint-start-title3">*another</h1>
+        <h1 class="hintTitleText">MAFUYU GET!</h1>
+        <button id="otherMafuNextBtn" class="shadowed" hidden>Next</button>
     </div>
 
     <div class="hint hintNoBg" id="hintAdventureSelect">
@@ -203,6 +219,7 @@
     <script src="js/section-3-adventure.js"></script>
     <script src="js/section-3-adventure-bus.js"></script>
     <script src="js/section-3-adventure-hns.js"></script>
+    <script src="js/section-3-adventure-other.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
