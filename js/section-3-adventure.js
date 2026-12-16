@@ -4,6 +4,7 @@ let hintAdventureSelect = document.getElementById("hintAdventureSelect");
 // Menu buttons
 let adventureSelectBus = document.getElementById("adventureSelectBus");
 let adventureSelectHide = document.getElementById("adventureSelectHide");
+let adventureSelectHide2 = document.getElementById("adventureSelectHide2");
 let adventureSelectOtherMafu = document.getElementById("adventureSelectOtherMafu");
 let adventureSelectCalm = document.getElementById("adventureSelectCalm");
 let adventureSelectDone = document.getElementById("adventureSelectDone");

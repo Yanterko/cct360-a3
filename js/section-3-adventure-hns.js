@@ -27,34 +27,37 @@ function adventureActivateHns() {
     hintAdventureHns.hidden = false;
     setTimeout(function() {hintAdventureHns.hidden = true;}, 4000);
 
-    let adventureHnsRandomChoice = Math.floor(Math.random() * 2);
+    hnsVariant1Found = false;
+    imgHns1.classList.remove("hideAndSeekFind1");
+    bgmHideAndSeek.currentTime = 0;
+    sectionAdventureHns1.style.opacity = 0;
+    sectionAdventureHns1.classList.add("fadeIn");
+    sectionAdventureHns1.hidden = false;
+    bgmHideAndSeek.play();
+    setTimeout(function() {sectionAdventureHns1.style.opacity = 1;
+                           sectionAdventureHns1.classList.remove("fadeIn");}, 1000);
+      
+}
 
-    if (adventureHnsRandomChoice == 0) {
-        hnsVariant1Found = false;
-        imgHns1.classList.remove("hideAndSeekFind1");
-        bgmHideAndSeek.currentTime = 0;
-        sectionAdventureHns1.style.opacity = 0;
-        sectionAdventureHns1.classList.add("fadeIn");
-        sectionAdventureHns1.hidden = false;
-        bgmHideAndSeek.play();
-        setTimeout(function() {sectionAdventureHns1.style.opacity = 1;
-                               sectionAdventureHns1.classList.remove("fadeIn");}, 1000);
-    }
-    else {
-        hnsVariant2Found = false;
-        imgHns2.hidden = false;
-        imgHns2Found.hidden = true;
-        imgHns2Found.classList.remove("hideAndSeekFind2");
-        bgmHideAndSeek.currentTime = 0;
-        sectionAdventureHns2.style.opacity = 0;
-        sectionAdventureHns2.classList.add("fadeIn");
-        sectionAdventureHns2.hidden = false;
-        bgmHideAndSeek.play();
-        setTimeout(function() {sectionAdventureHns2.style.opacity = 1;
-                               sectionAdventureHns2.classList.remove("fadeIn");}, 1000);
-    }
+function adventureActivateHns2() {
+    hintAdventureSelect.hidden = true;
+    sfxSnap.currentTime = 0;
+    sfxSnap.play();
     
+    hintAdventureHns.hidden = false;
+    setTimeout(function() {hintAdventureHns.hidden = true;}, 4000);
     
+    hnsVariant2Found = false;
+    imgHns2.hidden = false;
+    imgHns2Found.hidden = true;
+    imgHns2Found.classList.remove("hideAndSeekFind2");
+    bgmHideAndSeek.currentTime = 0;
+    sectionAdventureHns2.style.opacity = 0;
+    sectionAdventureHns2.classList.add("fadeIn");
+    sectionAdventureHns2.hidden = false;
+    bgmHideAndSeek.play();
+    setTimeout(function() {sectionAdventureHns2.style.opacity = 1;
+                            sectionAdventureHns2.classList.remove("fadeIn");}, 1000);
 }
 
 function adventureHnsVariant1(event) {
@@ -66,6 +69,7 @@ function adventureHnsVariant1(event) {
         sfxFanfare.play();
         bgmHideAndSeek.pause();
         bgmHideAndSeek.currentTime = 0;
+
         imgHns1.classList.add("hideAndSeekFind1");
         hintAdventureHnsFound.hidden = false;
         hintAdventureHnsFound.classList.add("moveUpHintBottom");
@@ -101,6 +105,13 @@ function adventureHnsEnd() {
     sfxSnap.play();
     sectionAdventureHns1.hidden = true;
     sectionAdventureHns2.hidden = true;
+    
+    // Unlock variant 2 if the first one was completed
+    if (adventureSelectHide2.style.display == "none" && hnsVariant1Found) {
+        adventureSelectHide2.style.display = "inline-block";
+        adventureSelectHide2.opacity = 1;
+    }
+
     hnsVariant1Found = false;
     hnsVariant2Found = false;
     hintAdventureHnsFound.hidden = true;
@@ -114,6 +125,7 @@ function adventureHnsEnd() {
 }
 
 adventureSelectHide.addEventListener("click", adventureActivateHns);
+adventureSelectHide2.addEventListener("click", adventureActivateHns2);
 sectionAdventureHns1.addEventListener("click", adventureHnsVariant1);
 sectionAdventureHns2.addEventListener("click", adventureHnsVariant2);
 
